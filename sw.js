@@ -1,0 +1,72 @@
+const CACHE_NAME = 'pawpick-pwa-v1';
+
+const PRECACHE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './styles/tokens.css',
+  './styles/main.css',
+  './data/products.js',
+  './js/app.js',
+  './assets/icons/favicon.png',
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png',
+  './assets/images/cat_can_pate.jpg',
+  './assets/images/cat_can_tuna.jpg',
+  './assets/images/cat_can_beef.jpg',
+  './assets/images/cat_can_chicken.jpg',
+  './assets/images/cat_puree_tuna.jpg',
+  './assets/images/cat_puree_scallop.jpg',
+  './assets/images/dog_can_beef.jpg',
+  './assets/images/dog_can_lamb.jpg',
+  './assets/images/freeze_dried_cubes.jpg',
+  './assets/images/freeze_dried_salmon.jpg',
+  './assets/images/dog_jerky_chicken.jpg',
+  './assets/images/dog_jerky_duck.jpg',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
+    })
+  );
+});

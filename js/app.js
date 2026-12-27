@@ -1705,6 +1705,80 @@ function bindEvents() {
 }
 
 /* ==========================================================================
+   PWA Service Worker & Add-to-Home-Screen Support
+   ========================================================================== */
+
+let deferredInstallPrompt = null;
+
+function isStandaloneMode() {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function initPwaSupport() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore registration error in unsupported contexts
+      });
+    });
+  }
+
+  const installBtn = document.getElementById('pwa-install-btn');
+  const nativeBtn = document.getElementById('pwa-native-install-btn');
+  if (!installBtn) return;
+
+  if (isStandaloneMode()) {
+    installBtn.hidden = true;
+    return;
+  }
+
+  const triggerNativeInstall = async () => {
+    if (!deferredInstallPrompt) return false;
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (nativeBtn) nativeBtn.hidden = true;
+    if (choice && choice.outcome === 'accepted') {
+      installBtn.hidden = true;
+      closeOverlay('pwa-guide-modal');
+      showToast('已將「毛選誌」加入主畫面！');
+    }
+    return true;
+  };
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (nativeBtn) nativeBtn.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installBtn.hidden = true;
+    if (nativeBtn) nativeBtn.hidden = true;
+    closeOverlay('pwa-guide-modal');
+    showToast('已安裝至主畫面，隨時一鍵開啟！');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      await triggerNativeInstall();
+    } else {
+      openOverlay('pwa-guide-modal');
+    }
+  });
+
+  if (nativeBtn) {
+    nativeBtn.addEventListener('click', () => {
+      triggerNativeInstall();
+    });
+  }
+}
+
+/* ==========================================================================
    Bootstrap
    ========================================================================== */
 
@@ -1712,6 +1786,7 @@ function init() {
   populateCalculatorStages();
   bindEvents();
   renderAllDynamicViews();
+  initPwaSupport();
 }
 
 init();
