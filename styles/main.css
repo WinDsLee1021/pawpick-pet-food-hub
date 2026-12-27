@@ -290,7 +290,7 @@ a:focus-visible {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
+  font-size: 1rem;
   color: var(--text-primary);
   transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
@@ -2908,4 +2908,180 @@ input {
 .cat-pill.is-active .cat-pill-count {
   opacity: 0.92;
 }
+
+/* ==========================================================================
+   Multi-Flavor UI (Cards, Detail Modal Switcher & PK Flavor Selector)
+   ========================================================================== */
+
+.card-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.flavor-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-flavors-preview {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Detail Modal Interactive Flavor Switcher */
+.detail-flavors-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.detail-flavors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.detail-flavors-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.detail-flavors-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.flavor-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.flavor-pill {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color var(--duration-fast) ease,
+              border-color var(--duration-fast) ease,
+              color var(--duration-fast) ease;
+}
+
+.flavor-pill:hover:not(.is-active) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.flavor-pill.is-active {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+  font-weight: 700;
+}
+
+.flavor-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--color-sage-text);
+  background-color: var(--color-sage-soft);
+  border-radius: var(--radius-xs);
+  padding: 5px 9px;
+  font-weight: 500;
+}
+
+/* PK Modal Per-Column Flavor Selector */
+.compare-flavor-select {
+  width: 100%;
+  max-width: 184px;
+  height: 32px;
+  padding: 0 26px 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-canvas);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23665E55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  text-overflow: ellipsis;
+}
+
+.compare-flavor-select:hover {
+  border-color: var(--border-hover);
+}
+
+/* ==========================================================================
+   iOS Safari Anti-Zoom Guard (Strict >= 16px on all inputs & selects <= 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .search-input {
+    font-size: 16px;
+    height: 40px;
+    padding: 0 36px 0 38px;
+  }
+
+  .sort-select {
+    font-size: 16px;
+    height: 38px;
+    padding: 0 32px 0 12px;
+  }
+
+  .calc-number-input {
+    font-size: 16px;
+    width: 64px;
+  }
+
+  .calc-select {
+    font-size: 16px;
+    height: 42px;
+  }
+
+  .compare-flavor-select {
+    font-size: 16px;
+    height: 36px;
+    max-width: 210px;
+  }
+}
+
 

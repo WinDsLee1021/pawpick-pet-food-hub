@@ -105,6 +105,10 @@ const state = {
   compareIds: loadInitialCompare(),
   petProfile: loadInitialPetProfile(),
 
+  // Multi-flavor selection per productId (defaults to index 0)
+  selectedFlavors: {},
+  manualFlavors: new Set(),
+
   // Active modals & view state
   openOverlays: [],
   detailProductId: null,
@@ -412,6 +416,111 @@ function closeTopOverlay() {
 }
 
 /* ==========================================================================
+   Multi-Flavor Helpers & Smart Search Matching
+   ========================================================================== */
+
+function getProductFlavors(product) {
+  if (Array.isArray(product.flavors) && product.flavors.length > 0) {
+    return product.flavors;
+  }
+  return [
+    {
+      name: product.flavor,
+      kcalPer100g: product.nutrition.kcalPer100g,
+      kcalPerServing: product.nutrition.kcalPerServing,
+      proteinPct: product.nutrition.proteinPct,
+      fatPct: product.nutrition.fatPct,
+      fiberPct: product.nutrition.fiberPct,
+      ashPct: product.nutrition.ashPct,
+      moisturePct: product.nutrition.moisturePct,
+      carbPct: product.nutrition.carbPct,
+      phosphorusMgPer100kcal: product.nutrition.phosphorusMgPer100kcal,
+      mainIngredients: product.nutrition.mainIngredients || [],
+      note: '',
+    },
+  ];
+}
+
+function getActiveFlavorIndex(product) {
+  const flavors = getProductFlavors(product);
+  const idx = state.selectedFlavors[product.id];
+  if (Number.isInteger(idx) && idx >= 0 && idx < flavors.length) {
+    return idx;
+  }
+  return 0;
+}
+
+function getActiveFlavor(product) {
+  const flavors = getProductFlavors(product);
+  return flavors[getActiveFlavorIndex(product)] || flavors[0];
+}
+
+function setSelectedFlavor(productId, flavorIdx, { manual = true } = {}) {
+  const product = PRODUCT_MAP.get(productId);
+  if (!product) return;
+  const flavors = getProductFlavors(product);
+  const idx = Math.max(0, Math.min(flavors.length - 1, Number(flavorIdx) || 0));
+  state.selectedFlavors[productId] = idx;
+  if (manual) {
+    state.manualFlavors.add(productId);
+  }
+  renderAllDynamicViews();
+}
+
+function syncFlavorsForSearch(queryText) {
+  const query = queryText.trim().toLowerCase();
+  const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+
+  if (terms.length === 0) {
+    for (const p of PRODUCTS) {
+      if (!state.manualFlavors.has(p.id)) {
+        delete state.selectedFlavors[p.id];
+      }
+    }
+    return;
+  }
+
+  for (const p of PRODUCTS) {
+    const flavors = getProductFlavors(p);
+    if (flavors.length <= 1) continue;
+
+    // Score each flavor by how many search terms match its name, ingredients, or note
+    let bestIdx = 0;
+    let bestScore = -1;
+    let bestNameHits = -1;
+
+    flavors.forEach((f, idx) => {
+      const nameLower = String(f.name || '').toLowerCase();
+      const fullLower = [
+        f.name || '',
+        ...(f.mainIngredients || []),
+        f.note || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      const nameHits = terms.filter((t) => nameLower.includes(t)).length;
+      const fullHits = terms.filter((t) => fullLower.includes(t)).length;
+
+      if (
+        nameHits > bestNameHits ||
+        (nameHits === bestNameHits && fullHits > bestScore)
+      ) {
+        bestNameHits = nameHits;
+        bestScore = fullHits;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestNameHits > 0 || bestScore > 0) {
+      state.selectedFlavors[p.id] = bestIdx;
+    } else if (!state.manualFlavors.has(p.id)) {
+      delete state.selectedFlavors[p.id];
+    }
+  }
+}
+
+/* ==========================================================================
    Filtering & Sorting
    ========================================================================== */
 
@@ -434,6 +543,12 @@ function getFilteredProducts() {
     if (state.favoritesOnly && !state.favorites.includes(p.id)) return false;
 
     if (terms.length > 0) {
+      const flavors = getProductFlavors(p);
+      const flavorTokens = flavors.flatMap((f) => [
+        f.name || '',
+        ...(f.mainIngredients || []),
+        f.note || '',
+      ]);
       const haystack = [
         p.brand,
         p.name,
@@ -445,6 +560,7 @@ function getFilteredProducts() {
         ...p.nutrition.mainIngredients,
         ...p.nutrition.tags,
         ...p.community.sources,
+        ...flavorTokens,
       ]
         .join(' ')
         .toLowerCase();
@@ -468,11 +584,11 @@ function getFilteredProducts() {
       sorted.sort((a, b) => a.pricePer100g - b.pricePer100g || a.priceTWD - b.priceTWD);
       break;
     case 'kcal-asc':
-      sorted.sort(
-        (a, b) =>
-          a.nutrition.kcalPerServing - b.nutrition.kcalPerServing ||
-          a.nutrition.kcalPer100g - b.nutrition.kcalPer100g
-      );
+      sorted.sort((a, b) => {
+        const fa = getActiveFlavor(a);
+        const fb = getActiveFlavor(b);
+        return fa.kcalPerServing - fb.kcalPerServing || fa.kcalPer100g - fb.kcalPer100g;
+      });
       break;
     case 'price-asc':
       sorted.sort((a, b) => a.priceTWD - b.priceTWD || a.pricePer100g - b.pricePer100g);
@@ -508,6 +624,7 @@ function resetAllFilters() {
   state.healthTags.clear();
   state.favoritesOnly = false;
   state.sort = 'recommend';
+  syncFlavorsForSearch('');
 
   dom.searchInput.value = '';
   dom.searchClearBtn.hidden = true;
@@ -613,6 +730,9 @@ function renderProductGrid() {
       const isComparing = state.compareIds.includes(p.id);
       const speciesText = SPECIES_LABELS[p.species] || '寵物';
       const displayTags = getCardDisplayTags(p);
+      const flavors = getProductFlavors(p);
+      const activeFlavor = getActiveFlavor(p);
+      const flavorPreview = flavors.map((f) => f.name).join('・');
       const imgPriorityAttrs =
         idx < 4
           ? 'loading="eager" fetchpriority="high" decoding="async"'
@@ -623,7 +743,7 @@ function renderProductGrid() {
           <div class="card-media" data-open-detail="${escapeHtml(p.id)}">
             <img
               src="${escapeHtml(p.image)}"
-              alt="${escapeHtml(`${p.brand} ${p.name} ${p.flavor} 實拍包裝`)}"
+              alt="${escapeHtml(`${p.brand} ${p.name} ${activeFlavor.name} 實拍包裝`)}"
               width="400"
               height="400"
               ${imgPriorityAttrs}
@@ -650,7 +770,7 @@ function renderProductGrid() {
             </button>
             <div class="card-kcal-pill num">
               <span class="kcal-bolt" aria-hidden="true">⚡</span>
-              ${escapeHtml(p.nutrition.kcalPerServing)} kcal/${escapeHtml(p.servingShort)}
+              ${escapeHtml(activeFlavor.kcalPerServing)} kcal/${escapeHtml(p.servingShort)}
             </div>
           </div>
 
@@ -669,9 +789,23 @@ function renderProductGrid() {
             <div class="card-title-group">
               <span class="card-brand">${escapeHtml(p.brand)}</span>
               <button type="button" class="card-title-btn" data-open-detail="${escapeHtml(p.id)}">
-                ${escapeHtml(p.name)}・${escapeHtml(p.flavor)}
+                ${escapeHtml(p.name)}・${escapeHtml(activeFlavor.name)}
               </button>
-              <span class="card-spec">${escapeHtml(p.unitLabel)}</span>
+              <div class="card-spec-row">
+                <span class="card-spec">${escapeHtml(p.unitLabel)}</span>
+                ${
+                  flavors.length > 1
+                    ? `<span class="flavor-count-badge num">共 ${flavors.length} 口味</span>`
+                    : ''
+                }
+              </div>
+              ${
+                flavors.length > 1
+                  ? `<p class="card-flavors-preview" title="口味：${escapeHtml(flavorPreview)}">口味：${escapeHtml(
+                      flavorPreview
+                    )}</p>`
+                  : ''
+              }
             </div>
 
             <div class="card-tags">
@@ -733,12 +867,13 @@ function renderCompareBar() {
     const id = state.compareIds[i];
     const product = id ? PRODUCT_MAP.get(id) : null;
     if (product) {
+      const activeFlavor = getActiveFlavor(product);
       slotsHtml.push(`
         <div class="compare-slot">
           <img class="compare-slot-img" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />
           <div class="compare-slot-info">
             <span class="compare-slot-brand">${escapeHtml(product.brand)}</span>
-            <span class="compare-slot-name">${escapeHtml(product.flavor)}</span>
+            <span class="compare-slot-name">${escapeHtml(activeFlavor.name)}</span>
           </div>
           <button
             type="button"
@@ -783,19 +918,23 @@ function renderCompareModal() {
   }
 
   const canHighlight = items.length >= 2;
+  const activeFlavors = items.map((p) => getActiveFlavor(p));
 
-  const metrics = items.map((p) => ({
-    price: p.priceTWD,
-    pricePer100g: p.pricePer100g,
-    kcal100g: p.nutrition.kcalPer100g,
-    dmProtein: calcDryMatter(p.nutrition.proteinPct, p.nutrition.moisturePct),
-    dmFat: calcDryMatter(p.nutrition.fatPct, p.nutrition.moisturePct),
-    dmCarb: calcDryMatter(p.nutrition.carbPct, p.nutrition.moisturePct),
-    phos: p.nutrition.phosphorusMgPer100kcal,
-    palatability: p.community.palatability,
-    repurchase: p.community.repurchaseRate,
-    recommend: p.community.recommendScore,
-  }));
+  const metrics = items.map((p, idx) => {
+    const f = activeFlavors[idx];
+    return {
+      price: p.priceTWD,
+      pricePer100g: p.pricePer100g,
+      kcal100g: f.kcalPer100g,
+      dmProtein: calcDryMatter(f.proteinPct, f.moisturePct),
+      dmFat: calcDryMatter(f.fatPct, f.moisturePct),
+      dmCarb: calcDryMatter(f.carbPct, f.moisturePct),
+      phos: f.phosphorusMgPer100kcal,
+      palatability: p.community.palatability,
+      repurchase: p.community.repurchaseRate,
+      recommend: p.community.recommendScore,
+    };
+  });
 
   const minPrice = Math.min(...metrics.map((m) => m.price));
   const minPrice100g = Math.min(...metrics.map((m) => m.pricePer100g));
@@ -818,8 +957,11 @@ function renderCompareModal() {
           <tr>
             <th scope="col">比較項目</th>
             ${items
-              .map((p) => {
+              .map((p, idx) => {
                 const isFav = state.favorites.includes(p.id);
+                const flavors = getProductFlavors(p);
+                const activeIdx = getActiveFlavorIndex(p);
+                const activeFlavor = activeFlavors[idx];
                 return `
               <th scope="col" class="compare-col-head">
                 <div class="compare-product-card">
@@ -841,8 +983,26 @@ function renderCompareModal() {
                   />
                   <span class="compare-product-brand">${escapeHtml(p.brand)}</span>
                   <button type="button" class="compare-product-title" data-open-detail="${escapeHtml(p.id)}">
-                    ${escapeHtml(p.name)}（${escapeHtml(p.flavor)}）
+                    ${escapeHtml(p.name)}（${escapeHtml(activeFlavor.name)}）
                   </button>
+                  ${
+                    flavors.length > 1
+                      ? `<select
+                          class="compare-flavor-select"
+                          data-pk-flavor="${escapeHtml(p.id)}"
+                          aria-label="切換 ${escapeHtml(p.brand)} ${escapeHtml(p.name)} 比較口味"
+                        >
+                          ${flavors
+                            .map(
+                              (f, fIdx) =>
+                                `<option value="${fIdx}"${fIdx === activeIdx ? ' selected' : ''}>${escapeHtml(
+                                  f.name
+                                )}</option>`
+                            )
+                            .join('')}
+                        </select>`
+                      : ''
+                  }
                   <div class="compare-col-actions">
                     <button type="button" class="btn btn--soft-primary btn--sm" data-open-detail="${escapeHtml(p.id)}">
                       查看詳情
@@ -900,8 +1060,8 @@ function renderCompareModal() {
             <th scope="row">每份熱量</th>
             ${items
               .map(
-                (p) =>
-                  `<td class="num">${escapeHtml(p.nutrition.kcalPerServing)} kcal<span class="compare-cell-sub">${escapeHtml(
+                (p, i) =>
+                  `<td class="num">${escapeHtml(activeFlavors[i].kcalPerServing)} kcal<span class="compare-cell-sub">${escapeHtml(
                     p.servingLabel
                   )}</span></td>`
               )
@@ -913,7 +1073,7 @@ function renderCompareModal() {
               .map((p, i) => {
                 const win = canHighlight && metrics[i].kcal100g === minKcal100g;
                 return `<td class="num${win ? ' compare-cell--win' : ''}">${escapeHtml(
-                  p.nutrition.kcalPer100g
+                  activeFlavors[i].kcalPer100g
                 )} kcal${win ? winTag : ''}</td>`;
               })
               .join('')}
@@ -923,7 +1083,7 @@ function renderCompareModal() {
             ${items
               .map((p, i) => {
                 const win = canHighlight && Math.abs(metrics[i].dmProtein - maxDmProtein) < 0.05;
-                return `<td class="num${win ? ' compare-cell--win' : ''}">${p.nutrition.proteinPct.toFixed(
+                return `<td class="num${win ? ' compare-cell--win' : ''}">${activeFlavors[i].proteinPct.toFixed(
                   1
                 )}%${win ? winTag : ''}<span class="compare-cell-sub">乾物比 ${metrics[i].dmProtein.toFixed(
                   1
@@ -936,7 +1096,7 @@ function renderCompareModal() {
             ${items
               .map(
                 (p, i) =>
-                  `<td class="num">${p.nutrition.fatPct.toFixed(
+                  `<td class="num">${activeFlavors[i].fatPct.toFixed(
                     1
                   )}%<span class="compare-cell-sub">乾物比 ${metrics[i].dmFat.toFixed(1)}%</span></td>`
               )
@@ -947,7 +1107,7 @@ function renderCompareModal() {
             ${items
               .map((p, i) => {
                 const win = canHighlight && Math.abs(metrics[i].dmCarb - minDmCarb) < 0.05;
-                return `<td class="num${win ? ' compare-cell--win' : ''}">${p.nutrition.carbPct.toFixed(
+                return `<td class="num${win ? ' compare-cell--win' : ''}">${activeFlavors[i].carbPct.toFixed(
                   1
                 )}%${win ? winTag : ''}<span class="compare-cell-sub">乾物比 ${metrics[i].dmCarb.toFixed(
                   1
@@ -959,7 +1119,7 @@ function renderCompareModal() {
             <th scope="row">磷含量 (mg/100kcal)</th>
             ${items
               .map((p, i) => {
-                const phos = getPhosphorusInfo(p.nutrition.phosphorusMgPer100kcal);
+                const phos = getPhosphorusInfo(activeFlavors[i].phosphorusMgPer100kcal);
                 const win = canHighlightPhos && metrics[i].phos === minPhos;
                 return `<td class="num${win ? ' compare-cell--win' : ''}">${escapeHtml(phos.valueText)}${
                   win ? winTag : ''
@@ -1048,11 +1208,16 @@ function renderDetailModal() {
   const p = PRODUCT_MAP.get(state.detailProductId);
   if (!p) return;
 
+  const flavors = getProductFlavors(p);
+  const activeFlavorIdx = getActiveFlavorIndex(p);
+  const activeFlavor = getActiveFlavor(p);
+
   const isFav = state.favorites.includes(p.id);
   const isComparing = state.compareIds.includes(p.id);
-  const phos = getPhosphorusInfo(p.nutrition.phosphorusMgPer100kcal);
+  const phos = getPhosphorusInfo(activeFlavor.phosphorusMgPer100kcal);
   const isDM = state.detailBasis === 'dm';
-  const dryMatterPct = 100 - p.nutrition.moisturePct;
+  const dryMatterPct = 100 - activeFlavor.moisturePct;
+  const ingredients = activeFlavor.mainIngredients || p.nutrition.mainIngredients || [];
 
   const nutriRows = [
     { key: 'proteinPct', label: '粗蛋白', color: 'var(--bar-protein)' },
@@ -1068,8 +1233,8 @@ function renderDetailModal() {
 
   const barsHtml = nutriRows
     .map((row) => {
-      const rawVal = p.nutrition[row.key];
-      const val = isDM ? calcDryMatter(rawVal, p.nutrition.moisturePct) : rawVal;
+      const rawVal = activeFlavor[row.key];
+      const val = isDM ? calcDryMatter(rawVal, activeFlavor.moisturePct) : rawVal;
       const width = val <= 0 ? 0 : Math.max(2, Math.min(100, val));
       return `
         <div class="nutri-row">
@@ -1083,12 +1248,42 @@ function renderDetailModal() {
     })
     .join('');
 
+  const flavorSwitcherHtml =
+    flavors.length > 1
+      ? `
+        <div class="detail-flavors-box">
+          <div class="detail-flavors-header">
+            <span class="detail-flavors-label">切換口味</span>
+            <span class="detail-flavors-count num">共 ${flavors.length} 種市售口味</span>
+          </div>
+          <div class="flavor-switcher" role="group" aria-label="切換食品口味">
+            ${flavors
+              .map(
+                (f, idx) => `
+              <button
+                type="button"
+                class="flavor-pill${idx === activeFlavorIdx ? ' is-active' : ''}"
+                data-select-flavor="${escapeHtml(p.id)}"
+                data-flavor-idx="${idx}"
+                aria-pressed="${idx === activeFlavorIdx}"
+              >
+                ${escapeHtml(f.name)}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+          ${activeFlavor.note ? `<p class="flavor-note">✦ ${escapeHtml(activeFlavor.note)}</p>` : ''}
+        </div>
+      `
+      : '';
+
   dom.detailModalBody.innerHTML = `
     <div class="detail-layout">
       <!-- Left Column -->
       <div class="detail-left">
         <div class="detail-image-wrap">
-          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(`${p.brand} ${p.name} ${p.flavor} 實拍包裝`)}" />
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(`${p.brand} ${p.name} ${activeFlavor.name} 實拍包裝`)}" />
           <div class="card-badges-top-left">
             <span class="micro-pill micro-pill--species">${escapeHtml(SPECIES_LABELS[p.species])}</span>
             <span class="micro-pill">${escapeHtml(p.category)}</span>
@@ -1160,7 +1355,7 @@ function renderDetailModal() {
       <div class="detail-right">
         <div class="detail-head">
           <div class="detail-brand">${escapeHtml(p.brand)}</div>
-          <h2 class="detail-title" id="detail-modal-title">${escapeHtml(p.name)}（${escapeHtml(p.flavor)}）</h2>
+          <h2 class="detail-title" id="detail-modal-title">${escapeHtml(p.name)}（${escapeHtml(activeFlavor.name)}）</h2>
           <div class="card-community-row" style="justify-content:flex-start; gap:10px;">
             <div class="rating-inline">
               <svg class="star-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1174,15 +1369,17 @@ function renderDetailModal() {
           ${p.summary ? `<p class="detail-summary">${escapeHtml(p.summary)}</p>` : ''}
         </div>
 
+        ${flavorSwitcherHtml}
+
         <!-- Calories Side-by-Side -->
         <div class="detail-kcal-grid">
           <div class="kcal-card">
             <div class="kcal-card-label">每份熱量（${escapeHtml(p.servingLabel)}）</div>
-            <div class="kcal-card-val num">${escapeHtml(p.nutrition.kcalPerServing)}<span>kcal</span></div>
+            <div class="kcal-card-val num">${escapeHtml(activeFlavor.kcalPerServing)}<span>kcal</span></div>
           </div>
           <div class="kcal-card">
             <div class="kcal-card-label">每 100g 熱量密度</div>
-            <div class="kcal-card-val num">${escapeHtml(p.nutrition.kcalPer100g)}<span>kcal</span></div>
+            <div class="kcal-card-val num">${escapeHtml(activeFlavor.kcalPer100g)}<span>kcal</span></div>
           </div>
         </div>
 
@@ -1215,7 +1412,7 @@ function renderDetailModal() {
           <div class="nutrition-bars">${barsHtml}</div>
           ${
             isDM
-              ? `<p class="dm-moisture-note num">原樣態水分佔 ${p.nutrition.moisturePct.toFixed(
+              ? `<p class="dm-moisture-note num">原樣態水分佔 ${activeFlavor.moisturePct.toFixed(
                   1
                 )}%，扣除水分後乾物質佔比 ${dryMatterPct.toFixed(1)}%。</p>`
               : ''
@@ -1244,9 +1441,9 @@ function renderDetailModal() {
 
         <!-- Main Ingredients & Tags -->
         <section class="detail-section">
-          <h3 class="detail-section-title">前 ${p.nutrition.mainIngredients.length} 項主要原料與標章</h3>
+          <h3 class="detail-section-title">前 ${ingredients.length} 項主要原料與標章</h3>
           <ol class="ingredients-list">
-            ${p.nutrition.mainIngredients
+            ${ingredients
               .map(
                 (ing, idx) =>
                   `<li class="ingredient-item"><span class="ingredient-idx num">0${idx + 1}</span>${escapeHtml(
@@ -1382,7 +1579,8 @@ function renderCalculator({ syncWeightInput = false } = {}) {
       <div class="calc-staples-list">
         ${staples
           .map((p) => {
-            const servingsPerDay = der / p.nutrition.kcalPerServing;
+            const activeFlavor = getActiveFlavor(p);
+            const servingsPerDay = der / activeFlavor.kcalPerServing;
             const monthlyCost = Math.round(servingsPerDay * 30 * p.priceTWD);
             return `
               <div class="calc-staple-item">
@@ -1394,10 +1592,10 @@ function renderCalculator({ syncWeightInput = false } = {}) {
                 />
                 <div class="calc-staple-info">
                   <div class="calc-staple-name" data-open-detail="${escapeHtml(p.id)}">
-                    ${escapeHtml(p.brand)} ${escapeHtml(p.name)}（${escapeHtml(p.flavor)}）
+                    ${escapeHtml(p.brand)} ${escapeHtml(p.name)}（${escapeHtml(activeFlavor.name)}）
                   </div>
                   <div class="calc-staple-meta num">
-                    ${escapeHtml(p.nutrition.kcalPerServing)} kcal/${escapeHtml(p.servingShort)}・市售參考 ${formatTWD(
+                    ${escapeHtml(activeFlavor.kcalPerServing)} kcal/${escapeHtml(p.servingShort)}・市售參考 ${formatTWD(
               p.priceTWD
             )}
                   </div>
@@ -1456,6 +1654,7 @@ function renderFavoritesDrawer() {
       ${favProducts
         .map((p) => {
           const isComparing = state.compareIds.includes(p.id);
+          const activeFlavor = getActiveFlavor(p);
           return `
             <div class="fav-item">
               <img
@@ -1467,11 +1666,11 @@ function renderFavoritesDrawer() {
               <div class="fav-item-info">
                 <div class="fav-item-top">
                   <div>
-                    <div class="fav-item-brand">${escapeHtml(p.brand)}・${escapeHtml(p.nutrition.kcalPerServing)} kcal/${escapeHtml(
+                    <div class="fav-item-brand">${escapeHtml(p.brand)}・${escapeHtml(activeFlavor.kcalPerServing)} kcal/${escapeHtml(
             p.servingShort
           )}</div>
                     <div class="fav-item-name" data-open-detail="${escapeHtml(p.id)}">
-                      ${escapeHtml(p.name)}（${escapeHtml(p.flavor)}）
+                      ${escapeHtml(p.name)}（${escapeHtml(activeFlavor.name)}）
                     </div>
                   </div>
                   <button
@@ -1527,6 +1726,9 @@ function renderAllDynamicViews() {
   if (isOverlayOpen('compare-modal')) {
     renderCompareModal();
   }
+  if (isOverlayOpen('calculator-modal')) {
+    renderCalculator();
+  }
   if (isOverlayOpen('favorites-drawer')) {
     renderFavoritesDrawer();
   }
@@ -1549,7 +1751,9 @@ function bindEvents() {
     dom.searchClearBtn.hidden = state.search.length === 0;
     window.clearTimeout(searchDebounceTimer);
     searchDebounceTimer = window.setTimeout(() => {
+      syncFlavorsForSearch(state.search);
       renderProductGrid();
+      renderCompareBar();
     }, 120);
   });
 
@@ -1558,8 +1762,10 @@ function bindEvents() {
     state.search = '';
     dom.searchInput.value = '';
     dom.searchClearBtn.hidden = true;
+    syncFlavorsForSearch('');
     dom.searchInput.focus();
     renderProductGrid();
+    renderCompareBar();
   });
 
   dom.speciesBtns.forEach((btn) => {
@@ -1687,6 +1893,14 @@ function bindEvents() {
     renderCalculator();
   });
 
+  // Delegated change handler for PK per-column flavor selector
+  document.addEventListener('change', (e) => {
+    const pkFlavorSelect = e.target.closest('[data-pk-flavor]');
+    if (pkFlavorSelect) {
+      setSelectedFlavor(pkFlavorSelect.dataset.pkFlavor, Number(pkFlavorSelect.value), { manual: true });
+    }
+  });
+
   // Global delegated click handler
   document.addEventListener('click', (e) => {
     const closeBtn = e.target.closest('[data-close-modal]');
@@ -1712,6 +1926,12 @@ function bindEvents() {
     const applyCalcBtn = e.target.closest('[data-apply-calculator]');
     if (applyCalcBtn) {
       openCalculatorForProduct(applyCalcBtn.dataset.applyCalculator);
+      return;
+    }
+
+    const flavorBtn = e.target.closest('[data-select-flavor]');
+    if (flavorBtn) {
+      setSelectedFlavor(flavorBtn.dataset.selectFlavor, Number(flavorBtn.dataset.flavorIdx), { manual: true });
       return;
     }
 
