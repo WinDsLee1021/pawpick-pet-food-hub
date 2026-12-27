@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>毛選誌 PawPick｜台灣主流寵物食品成分評測與社群口碑指南</title>
+  <meta
+    name="description"
+    content="專為台灣貓狗飼主打造的客觀寵物食品成分評測與社群口碑工具。收錄主流主食罐、肉泥、凍乾與肉乾實拍原裝包裝、熱量、原樣態與乾物比營養成分、磷含量燈號、社群真實短評、PK 橫向比較與每日熱量計算機。"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23BF4F28'/%3E%3Ccircle cx='12' cy='14' r='2.6' fill='%23FAF7F2'/%3E%3Ccircle cx='18' cy='11' r='2.6' fill='%23FAF7F2'/%3E%3Ccircle cx='24' cy='14' r='2.6' fill='%23FAF7F2'/%3E%3Cpath d='M18 16.5c-4.2 0-7.2 3.1-7.2 6.2 0 2.1 1.6 3.5 3.7 3.5 1.3 0 2.4-.5 3.5-.5s2.2.5 3.5.5c2.1 0 3.7-1.4 3.7-3.5 0-3.1-3-6.2-7.2-6.2z' fill='%23FAF7F2'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <button type="button" class="brand-logo" id="brand-reset-btn" aria-label="毛選誌 PawPick 回到全部商品">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="7.2" cy="9.2" r="2" fill="currentColor" />
+            <circle cx="12" cy="6.8" r="2" fill="currentColor" />
+            <circle cx="16.8" cy="9.2" r="2" fill="currentColor" />
+            <path
+              d="M12 11.2c-3.3 0-5.8 2.4-5.8 4.9 0 1.7 1.3 2.9 3 2.9 1.1 0 1.9-.4 2.8-.4s1.7.4 2.8.4c1.7 0 3-1.2 3-2.9 0-2.5-2.5-4.9-5.8-4.9Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-zh">毛選誌</span>
+          <span class="brand-en">PawPick</span>
+        </span>
+      </button>
+
+      <!-- Center: Instant Search & Species Segmented Control -->
+      <div class="header-controls">
+        <div class="search-box" role="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋品牌、口味、原料、無膠、低磷…"
+            aria-label="搜尋寵物食品"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="清除搜尋關鍵字"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="species-segmented" role="group" aria-label="物種切換">
+          <button type="button" class="species-btn is-active" data-species="all" aria-pressed="true">全部</button>
+          <button type="button" class="species-btn" data-species="cat" aria-pressed="false">貓咪</button>
+          <button type="button" class="species-btn" data-species="dog" aria-pressed="false">狗狗</button>
+        </div>
+      </div>
+
+      <!-- Right Action Tools (Pure Review & Comparison Utilities) -->
+      <nav class="header-actions" aria-label="評測工具列">
+        <button type="button" class="action-btn" id="open-calculator-btn" aria-label="開啟毛孩每日熱量計算機">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.9" />
+            <path d="M8 7.5h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <circle cx="8.5" cy="12" r="1" fill="currentColor" />
+            <circle cx="12" cy="12" r="1" fill="currentColor" />
+            <circle cx="15.5" cy="12" r="1" fill="currentColor" />
+            <circle cx="8.5" cy="16" r="1" fill="currentColor" />
+            <circle cx="12" cy="16" r="1" fill="currentColor" />
+            <circle cx="15.5" cy="16" r="1" fill="currentColor" />
+          </svg>
+          <span class="action-label">熱量計算機</span>
+        </button>
+
+        <button type="button" class="action-btn" id="open-compare-btn" aria-label="開啟 PK 成分比較">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 5H5v14h4M15 5h4v14h-4M12 3v18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="action-label">PK 比較</span>
+          <span class="count-badge count-badge--primary num" id="header-compare-count" hidden>0</span>
+        </button>
+
+        <button type="button" class="action-btn action-btn--outlined" id="open-favorites-btn" aria-label="開啟收藏清單">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 20.4s-7.5-4.8-9.2-9.2C1.7 8.4 3.4 5.5 6.4 5.2c1.8-.2 3.5.7 4.6 2.1 1.1-1.4 2.8-2.3 4.6-2.1 3 .3 4.7 3.2 3.6 6-1.7 4.4-9.2 9.2-9.2 9.2Z"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="action-label">收藏清單</span>
+          <span class="count-badge count-badge--heart num" id="header-favorites-count" hidden>0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Lightweight Editorial Intro Strip -->
+  <section class="masthead">
+    <div class="container masthead-inner">
+      <div class="masthead-copy">
+        <p class="masthead-eyebrow">台灣飼主社群口碑 × 客觀透明成分評測</p>
+        <h1 class="masthead-title">挑給毛孩的每一口，熱量、成分與真實評價一眼看懂</h1>
+      </div>
+      <div class="masthead-highlights" aria-label="評測特色">
+        <span class="highlight-pill">
+          <span class="highlight-dot highlight-dot--sage" aria-hidden="true"></span>
+          原樣態 / 乾物比一鍵換算
+        </span>
+        <span class="highlight-pill">
+          <span class="highlight-dot highlight-dot--gold" aria-hidden="true"></span>
+          PTT・Dcard・蝦皮真實評析
+        </span>
+        <span class="highlight-pill">
+          <span class="highlight-dot highlight-dot--primary" aria-hidden="true"></span>
+          實拍原裝・透明成分評析
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Compact Filter & Sort Bar -->
+      <section class="filter-bar" aria-label="食品篩選與排序">
+        <div class="filter-row filter-row--top">
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="品類篩選">
+            <!-- Populated dynamically from CATEGORIES -->
+          </div>
+
+          <div class="sort-wrapper">
+            <label for="sort-select" class="sort-label">排序</label>
+            <select id="sort-select" class="sort-select" aria-label="排序方式">
+              <option value="recommend">社群推薦度最高</option>
+              <option value="palatability">適口性最高</option>
+              <option value="cp">CP 值最高（每 100g 單價）</option>
+              <option value="kcal-asc">熱量低 → 高（每份）</option>
+              <option value="price-asc">參考價低 → 高</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row filter-row--bottom">
+          <div class="health-chips-group">
+            <span class="filter-micro-label">健康快篩</span>
+            <div class="health-chips" id="health-chips" role="group" aria-label="健康條件複選篩選">
+              <!-- Populated dynamically from HEALTH_TAGS -->
+            </div>
+            <button
+              type="button"
+              class="chip-btn chip-btn--fav"
+              id="favorites-only-pill"
+              aria-pressed="false"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 20.4s-7.5-4.8-9.2-9.2C1.7 8.4 3.4 5.5 6.4 5.2c1.8-.2 3.5.7 4.6 2.1 1.1-1.4 2.8-2.3 4.6-2.1 3 .3 4.7 3.2 3.6 6-1.7 4.4-9.2 9.2-9.2 9.2Z" />
+              </svg>
+              只看收藏
+            </button>
+          </div>
+
+          <div class="filter-meta">
+            <span class="result-count num" id="result-count">載入中…</span>
+            <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden>
+              清除篩選
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section aria-label="主流寵物食品成分評測清單">
+        <div class="product-grid" id="product-grid">
+          <!-- Product cards injected by js/app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6" />
+              <path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M8.5 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="empty-state-title">找不到符合條件的毛孩食品</h2>
+          <p class="empty-state-desc">試試看放寬健康條件、切換物種分類，或清除搜尋關鍵字。</p>
+          <button type="button" class="btn btn--primary" id="empty-reset-btn">重設所有篩選條件</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>毛選誌 PawPick</strong>
+        <span>台灣寵物食品成分評測與社群口碑分析指南</span>
+      </div>
+      <p class="footer-note">
+        本站為純客觀成分資料與社群口碑彙整參考工具，不涉及商業販售；參考售價僅供比價估算，若毛孩有腎臟、泌尿道或慢性疾病，請優先諮詢專業獸醫師建議。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bottom Floating PK Compare Bar -->
+  <aside
+    class="compare-bar"
+    id="compare-bar"
+    aria-label="食品 PK 比較列"
+    aria-hidden="true"
+  >
+    <div class="compare-bar-inner">
+      <div class="compare-bar-header">
+        <span class="compare-bar-title">
+          <strong>PK 成分比較</strong>
+          <span class="num" id="compare-bar-count">0 / 3</span>
+        </span>
+        <button type="button" class="text-btn" id="compare-bar-clear">清空</button>
+      </div>
+      <div class="compare-slots" id="compare-slots">
+        <!-- Up to 3 slots rendered by JS -->
+      </div>
+      <div class="compare-bar-actions">
+        <button type="button" class="btn btn--primary btn--pill" id="compare-bar-launch">
+          開始 PK 對比
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal (Desktop 2-Column / Mobile Bottom Sheet) -->
+  <div
+    class="modal-overlay"
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-modal-title"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal="detail-modal"></div>
+    <div class="modal-panel modal-panel--detail">
+      <button
+        type="button"
+        class="modal-close-btn"
+        data-close-modal="detail-modal"
+        aria-label="關閉食品成分詳情"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="detail-modal-body" id="detail-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PK Comparison Modal -->
+  <div
+    class="modal-overlay"
+    id="compare-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="compare-modal-title"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal="compare-modal"></div>
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="compare-modal-title">食品成分與口碑橫向 PK</h2>
+          <p class="modal-subtitle">柔和鼠尾草綠自動標示每列表現勝出項（粗蛋白與碳水依乾物比公平判定）</p>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="text-btn" id="compare-modal-clear">清空比較</button>
+          <button
+            type="button"
+            class="modal-close-btn modal-close-btn--inline"
+            data-close-modal="compare-modal"
+            aria-label="關閉比較視窗"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="compare-modal-body" id="compare-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Pet Daily Calorie Calculator Modal (RER / DER) -->
+  <div
+    class="modal-overlay"
+    id="calculator-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="calculator-modal-title"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal="calculator-modal"></div>
+    <div class="modal-panel modal-panel--calc">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="calculator-modal-title">毛孩每日熱量與罐數計算機</h2>
+          <p class="modal-subtitle">採用獸醫標準 RER / DER 公式，即時換算每日主食建議份數與 10% 零食紅線</p>
+        </div>
+        <button
+          type="button"
+          class="modal-close-btn modal-close-btn--inline"
+          data-close-modal="calculator-modal"
+          aria-label="關閉熱量計算機"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="calc-body">
+        <div class="calc-form">
+          <div class="calc-field">
+            <span class="calc-label">毛孩物種</span>
+            <div class="calc-species-toggle" role="group" aria-label="選擇毛孩物種">
+              <button type="button" class="calc-toggle-btn is-active" data-calc-species="cat" aria-pressed="true">
+                🐱 貓咪
+              </button>
+              <button type="button" class="calc-toggle-btn" data-calc-species="dog" aria-pressed="false">
+                🐶 狗狗
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-weight-input" class="calc-label">體重（公斤 kg）</label>
+              <div class="calc-weight-input-wrap">
+                <input
+                  type="number"
+                  id="calc-weight-input"
+                  class="calc-number-input num"
+                  min="0.5"
+                  max="50"
+                  step="0.1"
+                  value="4.5"
+                />
+                <span class="calc-unit">kg</span>
+              </div>
+            </div>
+            <input
+              type="range"
+              id="calc-weight-range"
+              class="calc-range"
+              min="0.5"
+              max="25"
+              step="0.1"
+              value="4.5"
+              aria-label="調整毛孩體重滑桿"
+            />
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-stage-select" class="calc-label">生命階段與絕育狀態</label>
+            <select id="calc-stage-select" class="calc-select">
+              <!-- Populated dynamically by species -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Calculator Output -->
+        <div class="calc-results" id="calc-results">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Slide-Over Favorites Drawer (常餵清單管理) -->
+  <div
+    class="drawer-overlay"
+    id="favorites-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="favorites-drawer-title"
+    hidden
+  >
+    <div class="modal-backdrop" data-close-modal="favorites-drawer"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <h2 class="drawer-title" id="favorites-drawer-title">我的收藏清單</h2>
+          <span class="drawer-count num" id="favorites-drawer-count">0 款</span>
+        </div>
+        <button
+          type="button"
+          class="modal-close-btn modal-close-btn--inline"
+          data-close-modal="favorites-drawer"
+          aria-label="關閉收藏清單"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-content" id="favorites-drawer-body">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
