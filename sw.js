@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pawpick-pwa-v1';
+const CACHE_NAME = 'pawpick-pwa-v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -17,14 +17,24 @@ const PRECACHE_ASSETS = [
   './assets/images/cat_can_tuna.jpg',
   './assets/images/cat_can_beef.jpg',
   './assets/images/cat_can_chicken.jpg',
+  './assets/images/cat_can_nu4pet.jpg',
+  './assets/images/cat_can_heromama.jpg',
+  './assets/images/cat_supp_aixia.jpg',
+  './assets/images/cat_supp_ciao.jpg',
   './assets/images/cat_puree_tuna.jpg',
   './assets/images/cat_puree_scallop.jpg',
+  './assets/images/puree_dogcatstar.jpg',
+  './assets/images/dog_puree_ciao.jpg',
   './assets/images/dog_can_beef.jpg',
   './assets/images/dog_can_lamb.jpg',
+  './assets/images/dog_can_dogcatstar.jpg',
+  './assets/images/dog_can_ziwi.jpg',
   './assets/images/freeze_dried_cubes.jpg',
   './assets/images/freeze_dried_salmon.jpg',
+  './assets/images/freeze_dried_feline.jpg',
   './assets/images/dog_jerky_chicken.jpg',
   './assets/images/dog_jerky_duck.jpg',
+  './assets/images/dog_jerky_doggyman.jpg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -66,6 +76,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => cached);
 
+      event.waitUntil(networkFetch);
       return cached || networkFetch;
     })
   );

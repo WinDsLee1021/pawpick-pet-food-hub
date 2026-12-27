@@ -2886,130 +2886,19 @@ input {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.masthead-eyebrow-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.pwa-install-pill {
+.cat-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(191, 79, 40, 0.28);
-  background-color: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.pwa-install-pill:hover {
-  background-color: #fae3d8;
-}
-
-.pwa-install-pill:active {
-  transform: scale(0.98);
-}
-
-.modal-panel--pwa {
-  max-width: 460px;
-}
-
-.pwa-guide-body {
-  padding: 18px 22px calc(22px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.pwa-guide-appcard {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-default);
-}
-
-.pwa-guide-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(44, 38, 33, 0.12);
-}
-
-.pwa-guide-appmeta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.pwa-guide-appname {
-  font-size: 0.95rem;
+.cat-pill-count {
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--text-primary);
+  opacity: 0.72;
 }
 
-.pwa-guide-appsub {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-
-.pwa-steps-card {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-default);
-  background-color: var(--bg-surface);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pwa-steps-title {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.pwa-steps-list {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-.pwa-steps-list strong {
-  color: var(--text-primary);
-}
-
-.pwa-native-install-btn {
-  width: 100%;
-  padding: 11px 16px;
-  border-radius: var(--radius-pill);
-  border: none;
-  background-color: var(--color-primary);
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.pwa-native-install-btn:hover {
-  background-color: var(--color-primary-hover);
+.cat-pill.is-active .cat-pill-count {
+  opacity: 0.92;
 }
 

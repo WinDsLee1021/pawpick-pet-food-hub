@@ -326,6 +326,7 @@ function applyFavoritesToCompare() {
     }
   }
 
+  const hasUncomparedFav = state.favorites.some((id) => !nextIds.includes(id));
   state.compareIds = nextIds;
   safeWriteStorage(STORAGE_KEYS.compare, state.compareIds);
   renderAllDynamicViews();
@@ -334,6 +335,8 @@ function applyFavoritesToCompare() {
 
   if (added > 0) {
     showToast(`已將 ${added} 款收藏加入 PK 比較`, 'sage');
+  } else if (hasUncomparedFav && nextIds.length >= MAX_COMPARE_ITEMS) {
+    showToast(`PK 比較已達 ${MAX_COMPARE_ITEMS} 款上限，以下顯示目前比較清單`, 'warn');
   }
 }
 
@@ -357,7 +360,7 @@ function openCalculatorForProduct(productId) {
     }
   }
   populateCalculatorStages();
-  renderCalculator();
+  renderCalculator({ syncWeightInput: true });
   openOverlay('calculator-modal');
 }
 
@@ -376,7 +379,11 @@ function openOverlay(id) {
   state.openOverlays = state.openOverlays.filter((item) => item !== id);
   state.openOverlays.push(id);
 
-  el.style.zIndex = String(70 + state.openOverlays.length * 5);
+  state.openOverlays.forEach((overlayId, idx) => {
+    const node = document.getElementById(overlayId);
+    if (node) node.style.zIndex = String(75 + idx * 5);
+  });
+
   el.hidden = false;
   document.body.classList.add('has-overlay');
 
@@ -532,8 +539,18 @@ function renderFiltersUI() {
     btn.setAttribute('aria-pressed', String(active));
   });
 
+  const speciesScoped = PRODUCTS.filter((p) => {
+    if (state.species === 'cat') return p.species === 'cat' || p.species === 'both';
+    if (state.species === 'dog') return p.species === 'dog' || p.species === 'both';
+    return true;
+  });
+
   dom.categoryPills.innerHTML = CATEGORIES.map((cat) => {
     const active = state.category === cat;
+    const count =
+      cat === '全部'
+        ? speciesScoped.length
+        : speciesScoped.filter((p) => p.category === cat).length;
     return `
       <button
         type="button"
@@ -542,7 +559,7 @@ function renderFiltersUI() {
         data-category="${escapeHtml(cat)}"
         aria-selected="${active}"
       >
-        ${escapeHtml(cat)}
+        <span>${escapeHtml(cat)}</span><span class="cat-pill-count num">${count}</span>
       </button>
     `;
   }).join('');
@@ -591,11 +608,15 @@ function renderProductGrid() {
   dom.emptyState.hidden = true;
 
   dom.productGrid.innerHTML = items
-    .map((p) => {
+    .map((p, idx) => {
       const isFav = state.favorites.includes(p.id);
       const isComparing = state.compareIds.includes(p.id);
       const speciesText = SPECIES_LABELS[p.species] || '寵物';
       const displayTags = getCardDisplayTags(p);
+      const imgPriorityAttrs =
+        idx < 4
+          ? 'loading="eager" fetchpriority="high" decoding="async"'
+          : 'loading="lazy" decoding="async"';
 
       return `
         <article class="product-card${isComparing ? ' is-comparing' : ''}" data-product-id="${escapeHtml(p.id)}">
@@ -603,7 +624,9 @@ function renderProductGrid() {
             <img
               src="${escapeHtml(p.image)}"
               alt="${escapeHtml(`${p.brand} ${p.name} ${p.flavor} 實拍包裝`)}"
-              loading="lazy"
+              width="400"
+              height="400"
+              ${imgPriorityAttrs}
             />
             <div class="card-badges-top-left">
               <span class="micro-pill micro-pill--species">${escapeHtml(speciesText)}</span>
@@ -1108,7 +1131,11 @@ function renderDetailModal() {
             class="btn btn--primary btn--full"
             data-apply-calculator="${escapeHtml(p.id)}"
           >
-            套用至熱量計算機（換算每日建議份數）
+            ${
+              p.feedingRole === '零食'
+                ? '套用至熱量計算機（換算 10% 零食上限）'
+                : '套用至熱量計算機（換算每日建議份數）'
+            }
           </button>
           <div class="detail-secondary-actions">
             <button
@@ -1298,7 +1325,7 @@ function populateCalculatorStages() {
     .join('');
 }
 
-function renderCalculator() {
+function renderCalculator({ syncWeightInput = false } = {}) {
   const { species, weight } = state.petProfile;
 
   dom.calcSpeciesBtns.forEach((btn) => {
@@ -1308,22 +1335,25 @@ function renderCalculator() {
   });
 
   dom.calcWeightRange.max = species === 'cat' ? '15' : '40';
-  dom.calcWeightInput.value = String(weight);
+  if (syncWeightInput || document.activeElement !== dom.calcWeightInput) {
+    dom.calcWeightInput.value = String(weight);
+  }
   dom.calcWeightRange.value = String(Math.min(Number(dom.calcWeightRange.max), weight));
 
   const { rer, der, treatMax, stageObj } = calcPetCalories(state.petProfile);
 
   const freezeDriedG = Math.max(1, Math.round((treatMax / 396) * 100));
   const pureeSticks = (treatMax / 6.5).toFixed(1);
+  const supplementaryCans = (treatMax / 45).toFixed(1);
   const jerkyG = Math.max(1, Math.round((treatMax / 350) * 100));
 
   const treatEquivHtml =
     species === 'cat'
-      ? `約 <strong>${pureeSticks} 條</strong>貓肉泥（每條 6–7 kcal），或約 <strong>${freezeDriedG}g</strong> 冷凍乾燥原肉丁`
-      : `約 <strong>${freezeDriedG}g</strong> 冷凍乾燥原肉丁，或約 <strong>${jerkyG}g</strong> 低溫烘焙雞肉乾`;
+      ? `約 <strong>${pureeSticks} 條</strong>貓肉泥、約 <strong>${freezeDriedG}g</strong> 原肉凍乾，或約 <strong>${supplementaryCans} 罐</strong>副食罐`
+      : `約 <strong>${pureeSticks} 條</strong>犬肉泥、約 <strong>${freezeDriedG}g</strong> 原肉凍乾，或約 <strong>${jerkyG}g</strong> 雞肉乾`;
 
   const staples = PRODUCTS.filter(
-    (p) => p.feedingRole === '主食' && (p.species === species || p.species === 'both')
+    (p) => p.feedingRole === '主食' && p.category !== '副食罐' && (p.species === species || p.species === 'both')
   );
 
   dom.calcResults.innerHTML = `
@@ -1512,13 +1542,19 @@ function bindEvents() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  let searchDebounceTimer = null;
+
   dom.searchInput.addEventListener('input', (e) => {
     state.search = e.target.value;
     dom.searchClearBtn.hidden = state.search.length === 0;
-    renderProductGrid();
+    window.clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = window.setTimeout(() => {
+      renderProductGrid();
+    }, 120);
   });
 
   dom.searchClearBtn.addEventListener('click', () => {
+    window.clearTimeout(searchDebounceTimer);
     state.search = '';
     dom.searchInput.value = '';
     dom.searchClearBtn.hidden = true;
@@ -1576,7 +1612,7 @@ function bindEvents() {
   // Header action buttons
   dom.openCalculatorBtn.addEventListener('click', () => {
     populateCalculatorStages();
-    renderCalculator();
+    renderCalculator({ syncWeightInput: true });
     openOverlay('calculator-modal');
   });
 
@@ -1608,7 +1644,7 @@ function bindEvents() {
         state.petProfile.stage = 'neutered';
         populateCalculatorStages();
         safeWriteStorage(STORAGE_KEYS.petProfile, state.petProfile);
-        renderCalculator();
+        renderCalculator({ syncWeightInput: true });
       }
     });
   });
@@ -1616,16 +1652,33 @@ function bindEvents() {
   dom.calcWeightRange.addEventListener('input', (e) => {
     state.petProfile.weight = Number(e.target.value);
     safeWriteStorage(STORAGE_KEYS.petProfile, state.petProfile);
-    renderCalculator();
+    renderCalculator({ syncWeightInput: true });
   });
 
   dom.calcWeightInput.addEventListener('input', (e) => {
-    const val = Number(e.target.value);
+    const trimmed = e.target.value.trim();
+    if (trimmed === '') return;
+    const val = Number(trimmed);
     if (Number.isFinite(val) && val >= 0.5 && val <= 50) {
-      state.petProfile.weight = val;
+      state.petProfile.weight = Math.round(val * 10) / 10;
       safeWriteStorage(STORAGE_KEYS.petProfile, state.petProfile);
-      renderCalculator();
+      renderCalculator({ syncWeightInput: false });
     }
+  });
+
+  dom.calcWeightInput.addEventListener('blur', () => {
+    const trimmed = dom.calcWeightInput.value.trim();
+    if (trimmed === '') {
+      renderCalculator({ syncWeightInput: true });
+      return;
+    }
+    const raw = Number(trimmed);
+    const clamped = Number.isFinite(raw)
+      ? Math.max(0.5, Math.min(50, Math.round(raw * 10) / 10))
+      : state.petProfile.weight;
+    state.petProfile.weight = clamped;
+    safeWriteStorage(STORAGE_KEYS.petProfile, state.petProfile);
+    renderCalculator({ syncWeightInput: true });
   });
 
   dom.calcStageSelect.addEventListener('change', (e) => {
@@ -1708,72 +1761,12 @@ function bindEvents() {
    PWA Service Worker & Add-to-Home-Screen Support
    ========================================================================== */
 
-let deferredInstallPrompt = null;
-
-function isStandaloneMode() {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true
-  );
-}
-
 function initPwaSupport() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {
         // Ignore registration error in unsupported contexts
       });
-    });
-  }
-
-  const installBtn = document.getElementById('pwa-install-btn');
-  const nativeBtn = document.getElementById('pwa-native-install-btn');
-  if (!installBtn) return;
-
-  if (isStandaloneMode()) {
-    installBtn.hidden = true;
-    return;
-  }
-
-  const triggerNativeInstall = async () => {
-    if (!deferredInstallPrompt) return false;
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    if (nativeBtn) nativeBtn.hidden = true;
-    if (choice && choice.outcome === 'accepted') {
-      installBtn.hidden = true;
-      closeOverlay('pwa-guide-modal');
-      showToast('已將「毛選誌」加入主畫面！');
-    }
-    return true;
-  };
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (nativeBtn) nativeBtn.hidden = false;
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    installBtn.hidden = true;
-    if (nativeBtn) nativeBtn.hidden = true;
-    closeOverlay('pwa-guide-modal');
-    showToast('已安裝至主畫面，隨時一鍵開啟！');
-  });
-
-  installBtn.addEventListener('click', async () => {
-    if (deferredInstallPrompt) {
-      await triggerNativeInstall();
-    } else {
-      openOverlay('pwa-guide-modal');
-    }
-  });
-
-  if (nativeBtn) {
-    nativeBtn.addEventListener('click', () => {
-      triggerNativeInstall();
     });
   }
 }
