@@ -11,7 +11,7 @@
   <title>毛選誌 PawPick｜台灣主流寵物食品成分評測與社群口碑指南</title>
   <meta
     name="description"
-    content="專為台灣貓狗飼主打造的客觀寵物食品成分評測與社群口碑工具。收錄主流主食罐、副食罐、肉泥、凍乾與肉乾實拍原裝包裝、熱量、原樣態與乾物比營養成分、磷含量燈號、社群真實短評、PK 橫向比較與每日熱量計算機。"
+    content="專為台灣貓狗飼主打造的客觀寵物食品成分評測與社群口碑工具。收錄主流主食罐、副食罐、肉泥、凍乾、肉乾與潔牙點心實拍原裝包裝、熱量、原樣態與乾物比營養成分、磷含量燈號、社群真實短評、PK 橫向比較與每日熱量計算機。"
   />
   <link rel="manifest" href="./manifest.webmanifest?v=3" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=3" />
@@ -182,15 +182,24 @@
             <!-- Populated dynamically from CATEGORIES -->
           </div>
 
-          <div class="sort-wrapper">
-            <label for="sort-select" class="sort-label">排序</label>
-            <select id="sort-select" class="sort-select" aria-label="排序方式">
-              <option value="recommend">社群推薦度最高</option>
-              <option value="palatability">適口性最高</option>
-              <option value="cp">CP 值最高（每 100g 單價）</option>
-              <option value="kcal-asc">熱量低 → 高（每份）</option>
-              <option value="price-asc">參考價低 → 高</option>
-            </select>
+          <div class="filter-selects">
+            <div class="sort-wrapper">
+              <label for="brand-select" class="sort-label">品牌</label>
+              <select id="brand-select" class="sort-select brand-select" aria-label="依品牌篩選">
+                <option value="all">全部品牌</option>
+              </select>
+            </div>
+
+            <div class="sort-wrapper">
+              <label for="sort-select" class="sort-label">排序</label>
+              <select id="sort-select" class="sort-select" aria-label="排序方式">
+                <option value="recommend">社群推薦度最高</option>
+                <option value="palatability">適口性最高</option>
+                <option value="cp">CP 值最高（每 100g 單價）</option>
+                <option value="kcal-asc">熱量低 → 高（每份）</option>
+                <option value="price-asc">參考價低 → 高</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -257,6 +266,19 @@
       </p>
     </div>
   </footer>
+
+  <!-- Soft Floating Back-to-Top Button -->
+  <button
+    type="button"
+    class="back-to-top-btn"
+    id="back-to-top-btn"
+    aria-label="回到頁面頂部"
+    title="回到頂部"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
 
   <!-- Bottom Floating PK Compare Bar -->
   <aside

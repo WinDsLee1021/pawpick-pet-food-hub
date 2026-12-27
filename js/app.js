@@ -97,6 +97,7 @@ const state = {
   search: '',
   species: 'all', // 'all' | 'cat' | 'dog'
   category: '全部',
+  brand: 'all',
   healthTags: new Set(),
   favoritesOnly: false,
   sort: 'recommend',
@@ -133,6 +134,7 @@ const dom = {
   headerFavoritesCount: document.getElementById('header-favorites-count'),
 
   categoryPills: document.getElementById('category-pills'),
+  brandSelect: document.getElementById('brand-select'),
   sortSelect: document.getElementById('sort-select'),
   healthChips: document.getElementById('health-chips'),
   favoritesOnlyPill: document.getElementById('favorites-only-pill'),
@@ -142,6 +144,8 @@ const dom = {
   productGrid: document.getElementById('product-grid'),
   emptyState: document.getElementById('empty-state'),
   emptyResetBtn: document.getElementById('empty-reset-btn'),
+
+  backToTopBtn: document.getElementById('back-to-top-btn'),
 
   compareBar: document.getElementById('compare-bar'),
   compareBarCount: document.getElementById('compare-bar-count'),
@@ -534,6 +538,8 @@ function getFilteredProducts() {
 
     if (state.category !== '全部' && p.category !== state.category) return false;
 
+    if (state.brand !== 'all' && p.brand !== state.brand) return false;
+
     if (state.healthTags.size > 0) {
       for (const tag of state.healthTags) {
         if (!p.nutrition.tags.includes(tag)) return false;
@@ -612,6 +618,7 @@ function hasActiveFilters() {
     state.search.trim().length > 0 ||
     state.species !== 'all' ||
     state.category !== '全部' ||
+    state.brand !== 'all' ||
     state.healthTags.size > 0 ||
     state.favoritesOnly
   );
@@ -621,6 +628,7 @@ function resetAllFilters() {
   state.search = '';
   state.species = 'all';
   state.category = '全部';
+  state.brand = 'all';
   state.healthTags.clear();
   state.favoritesOnly = false;
   state.sort = 'recommend';
@@ -681,6 +689,28 @@ function renderFiltersUI() {
     `;
   }).join('');
 
+  // Dynamic species-scoped brand dropdown
+  const brandCounts = new Map();
+  for (const p of speciesScoped) {
+    brandCounts.set(p.brand, (brandCounts.get(p.brand) || 0) + 1);
+  }
+  if (state.brand !== 'all' && !brandCounts.has(state.brand)) {
+    state.brand = 'all';
+  }
+  const sortedBrands = [...brandCounts.entries()].sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant')
+  );
+  dom.brandSelect.innerHTML = [
+    `<option value="all"${state.brand === 'all' ? ' selected' : ''}>全部品牌 (${sortedBrands.length})</option>`,
+    ...sortedBrands.map(
+      ([brand, count]) =>
+        `<option value="${escapeHtml(brand)}"${state.brand === brand ? ' selected' : ''}>${escapeHtml(
+          brand
+        )} (${count})</option>`
+    ),
+  ].join('');
+  dom.brandSelect.value = state.brand;
+
   dom.healthChips.innerHTML = HEALTH_TAGS.map((tag) => {
     const active = state.healthTags.has(tag);
     return `
@@ -713,7 +743,8 @@ function getCardDisplayTags(product) {
 
 function renderProductGrid() {
   const items = getFilteredProducts();
-  dom.resultCount.textContent = `共顯示 ${items.length} / ${PRODUCTS.length} 款`;
+  const totalFlavors = items.reduce((sum, p) => sum + getProductFlavors(p).length, 0);
+  dom.resultCount.textContent = `共 ${items.length} 款・${totalFlavors} 種口味`;
   dom.clearFiltersBtn.hidden = !hasActiveFilters();
 
   if (items.length === 0) {
@@ -860,6 +891,9 @@ function renderCompareBar() {
   const visible = count > 0;
   dom.compareBar.classList.toggle('is-visible', visible);
   dom.compareBar.setAttribute('aria-hidden', String(!visible));
+  if (dom.backToTopBtn) {
+    dom.backToTopBtn.classList.toggle('has-compare-bar', visible);
+  }
   dom.compareBarCount.textContent = `${count} / ${MAX_COMPARE_ITEMS}`;
 
   const slotsHtml = [];
@@ -1543,14 +1577,20 @@ function renderCalculator({ syncWeightInput = false } = {}) {
   const pureeSticks = (treatMax / 6.5).toFixed(1);
   const supplementaryCans = (treatMax / 45).toFixed(1);
   const jerkyG = Math.max(1, Math.round((treatMax / 350) * 100));
+  const catDentalBites = Math.max(2, Math.round(treatMax / 2));
+  const dogDentalSticks = (treatMax / 55).toFixed(1);
 
   const treatEquivHtml =
     species === 'cat'
-      ? `約 <strong>${pureeSticks} 條</strong>貓肉泥、約 <strong>${freezeDriedG}g</strong> 原肉凍乾，或約 <strong>${supplementaryCans} 罐</strong>副食罐`
-      : `約 <strong>${pureeSticks} 條</strong>犬肉泥、約 <strong>${freezeDriedG}g</strong> 原肉凍乾，或約 <strong>${jerkyG}g</strong> 雞肉乾`;
+      ? `約 <strong>${pureeSticks} 條</strong>貓肉泥、約 <strong>${freezeDriedG}g</strong> 原肉凍乾、約 <strong>${supplementaryCans} 罐</strong>副食罐，或約 <strong>${catDentalBites} 顆</strong>潔牙點心`
+      : `約 <strong>${pureeSticks} 條</strong>犬肉泥、約 <strong>${freezeDriedG}g</strong> 原肉凍乾、約 <strong>${jerkyG}g</strong> 雞肉乾，或約 <strong>${dogDentalSticks} 支</strong>潔牙點心`;
 
   const staples = PRODUCTS.filter(
-    (p) => p.feedingRole === '主食' && p.category !== '副食罐' && (p.species === species || p.species === 'both')
+    (p) =>
+      p.feedingRole === '主食' &&
+      p.category !== '副食罐' &&
+      p.category !== '潔牙點心' &&
+      (p.species === species || p.species === 'both')
   );
 
   dom.calcResults.innerHTML = `
@@ -1804,10 +1844,28 @@ function bindEvents() {
     renderProductGrid();
   });
 
+  dom.brandSelect.addEventListener('change', (e) => {
+    state.brand = e.target.value || 'all';
+    renderFiltersUI();
+    renderProductGrid();
+  });
+
   dom.sortSelect.addEventListener('change', (e) => {
     state.sort = e.target.value;
     renderProductGrid();
   });
+
+  if (dom.backToTopBtn) {
+    const updateBackToTopVisibility = () => {
+      dom.backToTopBtn.classList.toggle('is-visible', window.scrollY > 480);
+    };
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    updateBackToTopVisibility();
+
+    dom.backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   dom.clearFiltersBtn.addEventListener('click', () => {
     resetAllFilters();

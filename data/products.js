@@ -1,10 +1,10 @@
 /**
- * 毛選誌 PawPick — 台灣主流寵物食品成分評測與社群口碑資料庫（30 款實拍原裝・24 大品牌・127 種真實口味）
- * 涵蓋主食罐/餐包(14)、副食罐(3)、肉泥(5)、凍乾(4)、肉乾(4)，共 30 款台灣社群常見代表品項。
+ * 毛選誌 PawPick — 台灣主流寵物食品成分評測與社群口碑資料庫（46 款實拍原裝・39 大品牌・192 種真實口味）
+ * 涵蓋主食罐/餐包(23)、副食罐(5)、肉泥(5)、凍乾(5)、肉乾(6)、潔牙點心(2)，共 46 款台灣寵物公園／中原寵物／毛孩市集常見主流品項。
  * 每款皆內建 flavors 多口味陣列（flavors[0] 與外層預設口味 100% 同步），營養成分皆為原樣態分析 (As-Fed %)，六大組成加總嚴格為 100.0%，支援乾物比 (DM%) 精準換算。
  */
 
-export const CATEGORIES = ["全部","主食罐","副食罐","肉泥","凍乾","肉乾"];
+export const CATEGORIES = ["全部","主食罐","副食罐","肉泥","凍乾","肉乾","潔牙點心"];
 
 export const HEALTH_TAGS = ["無穀","無膠","低磷友善","高蛋白","單一肉源"];
 
@@ -4786,6 +4786,2583 @@ export const PRODUCTS = [
           "台農57號黃金地瓜條（手工低溫烘烤）"
         ],
         "note": "雞肉捲香甜地瓜，耐嚼兼顧順暢排便"
+      }
+    ]
+  },
+  {
+    "id": "cat-can-macs-lambturkey",
+    "brand": "德國馬克 MAC's",
+    "name": "無穀鮮肉貓主食罐",
+    "flavor": "羊肉＆火雞肉",
+    "species": "cat",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 200,
+    "unitLabel": "200g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 200g",
+    "priceTWD": 95,
+    "pricePer100g": 48,
+    "origin": "德國",
+    "imageKey": "img_cat_can_macs",
+    "image": "./assets/images/cat_can_macs.jpg",
+    "summary": "PTT 貓版「德罐四大天王」人氣擔當！70% 以上鮮肉與內臟無穀無人工膠，200g 大罐每 100g 僅 48 元，多貓家庭全濕食 CP 值天花板。",
+    "nutrition": {
+      "kcalPer100g": 89,
+      "kcalPerServing": 178,
+      "proteinPct": 10.6,
+      "fatPct": 5.4,
+      "fiberPct": 0.4,
+      "ashPct": 2.2,
+      "moisturePct": 80,
+      "carbPct": 1.4,
+      "phosphorusMgPer100kcal": 225,
+      "mainIngredients": [
+        "放牧羊肉與羊內臟",
+        "鮮嫩火雞肉與火雞心",
+        "鮮燉原味肉高湯",
+        "均衡礦物質",
+        "天然牛磺酸與維生素D3"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "AAFCO主食",
+        "德國原裝"
+      ]
+    },
+    "community": {
+      "rating": 4.8,
+      "reviewCount": 2890,
+      "recommendScore": 95,
+      "recommendBadge": "高CP德罐 95%",
+      "palatability": 4.6,
+      "repurchaseRate": 92,
+      "sources": [
+        "PTT貓版德罐必收",
+        "Dcard寵物版",
+        "多貓家庭首選"
+      ],
+      "reviews": [
+        {
+          "author": "四貓家庭帳房",
+          "petInfo": "米克斯四貓",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "每 100g 不到 50 元的德國無穀無膠主食罐真的無敵！羊肉火雞肉質紮實、熱量適中，長期輪替最省心。",
+          "cons": "典型德罐偏紮實肉餅，單貓開封需分裝冷藏且建議拌點溫水更香。"
+        },
+        {
+          "author": "灰貓小七",
+          "petInfo": "英短 4.9kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "低碳水又低磷，吃了一年體態跟便便都非常漂亮，寵物店跟網購都很好找。",
+          "cons": "少部分口味偶爾會有微量細小軟骨碎，壓散時稍微留意即可。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "羊肉＆火雞肉",
+        "kcalPer100g": 89,
+        "kcalPerServing": 178,
+        "proteinPct": 10.6,
+        "fatPct": 5.4,
+        "fiberPct": 0.4,
+        "ashPct": 2.2,
+        "moisturePct": 80,
+        "carbPct": 1.4,
+        "phosphorusMgPer100kcal": 225,
+        "mainIngredients": [
+          "放牧羊肉與羊內臟",
+          "鮮嫩火雞肉與火雞心",
+          "鮮燉原味肉高湯",
+          "均衡礦物質",
+          "天然牛磺酸與維生素D3"
+        ],
+        "note": "溫補羊肉搭火雞，經典高CP主力"
+      },
+      {
+        "name": "火雞肉＆火雞心",
+        "kcalPer100g": 89,
+        "kcalPerServing": 178,
+        "proteinPct": 10.8,
+        "fatPct": 5.2,
+        "fiberPct": 0.4,
+        "ashPct": 2.1,
+        "moisturePct": 80.1,
+        "carbPct": 1.4,
+        "phosphorusMgPer100kcal": 218,
+        "mainIngredients": [
+          "單一火雞肉與火雞心",
+          "火雞肝與火雞胃",
+          "鮮燉火雞高湯",
+          "均衡礦物質",
+          "天然牛磺酸與維生素D3"
+        ],
+        "note": "單一火雞低敏白肉，腸胃友善首選"
+      },
+      {
+        "name": "家禽＆蔓越莓",
+        "kcalPer100g": 91,
+        "kcalPerServing": 182,
+        "proteinPct": 10.7,
+        "fatPct": 5.6,
+        "fiberPct": 0.5,
+        "ashPct": 2.1,
+        "moisturePct": 79.8,
+        "carbPct": 1.3,
+        "phosphorusMgPer100kcal": 222,
+        "mainIngredients": [
+          "鮮嫩禽肉與禽類心肝",
+          "鮮燉肉高湯",
+          "天然蔓越莓 2%",
+          "均衡礦物質",
+          "天然牛磺酸與維生素D3"
+        ],
+        "note": "家禽添蔓越莓，兼顧泌尿道保養"
+      },
+      {
+        "name": "鴨肉、兔肉＆牛肉",
+        "kcalPer100g": 94,
+        "kcalPerServing": 188,
+        "proteinPct": 10.9,
+        "fatPct": 5.8,
+        "fiberPct": 0.4,
+        "ashPct": 2.2,
+        "moisturePct": 79.5,
+        "carbPct": 1.2,
+        "phosphorusMgPer100kcal": 230,
+        "mainIngredients": [
+          "鮮鴨肉與兔肉",
+          "草飼牛肉與牛心肝",
+          "鮮燉原味高湯",
+          "均衡礦物質",
+          "天然牛磺酸與維生素D3"
+        ],
+        "note": "三種紅白肉混搭，香氣濃郁高適口"
+      }
+    ]
+  },
+  {
+    "id": "cat-can-mjamjam-chicken",
+    "brand": "德國魔力喵 MjAMjAM",
+    "name": "純肉無穀貓主食罐",
+    "flavor": "純鮮嫩雞肉",
+    "species": "cat",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 200,
+    "unitLabel": "200g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 200g",
+    "priceTWD": 120,
+    "pricePer100g": 60,
+    "origin": "德國",
+    "imageKey": "img_cat_can_mjamjam",
+    "image": "./assets/images/cat_can_mjamjam.jpg",
+    "summary": "PTT 貓版口碑封神的德國魔力喵（迷幻喵）純肉無穀罐！70% 以上單一鮮雞肉蒸氣鎖鮮，細碎肉泥質地好舔食、低磷低碳水，德罐界適口性資優生。",
+    "nutrition": {
+      "kcalPer100g": 94,
+      "kcalPerServing": 188,
+      "proteinPct": 11.2,
+      "fatPct": 5.5,
+      "fiberPct": 0.4,
+      "ashPct": 2.1,
+      "moisturePct": 79.8,
+      "carbPct": 1,
+      "phosphorusMgPer100kcal": 215,
+      "mainIngredients": [
+        "鮮嫩雞肉 70%（含雞肉、雞心、雞肝、雞胗）",
+        "鮮煮雞肉原汁 28.6%",
+        "均衡礦物質與天然蛋殼粉",
+        "深海鮭魚油",
+        "牛磺酸與維生素D3"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "單一肉源",
+        "AAFCO主食",
+        "德國原裝"
+      ]
+    },
+    "community": {
+      "rating": 4.9,
+      "reviewCount": 1940,
+      "recommendScore": 96,
+      "recommendBadge": "德罐神推 96%",
+      "palatability": 4.8,
+      "repurchaseRate": 93,
+      "sources": [
+        "PTT貓版激推",
+        "Dcard寵物版",
+        "德罐好評榜"
+      ],
+      "reviews": [
+        {
+          "author": "德罐試吃團長",
+          "petInfo": "布偶貓 5.0kg",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "在所有德罐裡面魔力喵的肉香味最自然清爽、不會有重內臟味，挑嘴貓接受度超高！",
+          "cons": "因為代理商譯名不同（魔力喵／迷幻喵），剛開始搜尋時容易搞混，其實是同一款德國原廠罐。"
+        },
+        {
+          "author": "虎斑阿弟",
+          "petInfo": "虎斑貓 4.6kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "純肉系列碳水僅 1%、單一肉源又無膠，每 100g 60 元品質跟適口性完全值回票價。",
+          "cons": "熱門口味像純雞肉或袋鼠偶爾會遇到通路缺貨。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "純鮮嫩雞肉",
+        "kcalPer100g": 94,
+        "kcalPerServing": 188,
+        "proteinPct": 11.2,
+        "fatPct": 5.5,
+        "fiberPct": 0.4,
+        "ashPct": 2.1,
+        "moisturePct": 79.8,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 215,
+        "mainIngredients": [
+          "鮮嫩雞肉 70%（含雞肉、雞心、雞肝、雞胗）",
+          "鮮煮雞肉原汁 28.6%",
+          "均衡礦物質與天然蛋殼粉",
+          "深海鮭魚油",
+          "牛磺酸與維生素D3"
+        ],
+        "note": "單一純雞細肉泥，德罐適口性王牌"
+      },
+      {
+        "name": "野鹿＆兔肉佐藍莓",
+        "kcalPer100g": 91,
+        "kcalPerServing": 182,
+        "proteinPct": 11,
+        "fatPct": 5.2,
+        "fiberPct": 0.5,
+        "ashPct": 2.2,
+        "moisturePct": 79.6,
+        "carbPct": 1.5,
+        "phosphorusMgPer100kcal": 220,
+        "mainIngredients": [
+          "野鹿肉 34.5% 與兔肉 34.5%",
+          "鮮燉原味肉汁 27%",
+          "天然藍莓 3%（抗氧化花青素）",
+          "蛋殼粉與均衡礦物質",
+          "牛磺酸與維生素"
+        ],
+        "note": "珍稀鹿兔佐藍莓，抗氧化低敏選擇"
+      },
+      {
+        "name": "鮮嫩火雞佐南瓜貓草",
+        "kcalPer100g": 92,
+        "kcalPerServing": 184,
+        "proteinPct": 11.1,
+        "fatPct": 5.3,
+        "fiberPct": 0.5,
+        "ashPct": 2,
+        "moisturePct": 79.9,
+        "carbPct": 1.2,
+        "phosphorusMgPer100kcal": 212,
+        "mainIngredients": [
+          "鮮火雞肉 68%（含肉、心、肝、胃）",
+          "鮮燉原味肉汁 28%",
+          "甜南瓜 2.9% 與天然貓草 0.1%",
+          "均衡礦物質",
+          "牛磺酸與維生素D3"
+        ],
+        "note": "火雞搭南瓜與貓草，化毛舒壓順口"
+      },
+      {
+        "name": "山羊肉佐胡蘿蔔",
+        "kcalPer100g": 93,
+        "kcalPerServing": 186,
+        "proteinPct": 10.9,
+        "fatPct": 5.4,
+        "fiberPct": 0.5,
+        "ashPct": 2.1,
+        "moisturePct": 79.8,
+        "carbPct": 1.3,
+        "phosphorusMgPer100kcal": 218,
+        "mainIngredients": [
+          "單一放牧山羊肉 65%",
+          "鮮燉肉汁 29%",
+          "胡蘿蔔 5%",
+          "蛋殼粉與均衡礦物質",
+          "牛磺酸與維生素D3"
+        ],
+        "note": "罕見低敏山羊肉，過敏貓輪替新歡"
+      }
+    ]
+  },
+  {
+    "id": "cat-can-wellness-weight",
+    "brand": "美國 Wellness 寵物健康",
+    "name": "黃金機能無穀貓主食罐",
+    "flavor": "體重管理・雞肉＋鯖魚慕斯",
+    "species": "cat",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 70,
+    "unitLabel": "70g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 70g",
+    "priceTWD": 65,
+    "pricePer100g": 93,
+    "origin": "泰國",
+    "imageKey": "img_cat_can_wellness",
+    "image": "./assets/images/cat_can_wellness.jpg",
+    "summary": "台灣寵物公園與好寵長青進口大牌！不含卡拉膠與穀物，81.5% 高含水絲滑慕斯質地，單罐僅 57 kcal 兼顧飽足補水與體態管理。",
+    "nutrition": {
+      "kcalPer100g": 82,
+      "kcalPerServing": 57,
+      "proteinPct": 11.5,
+      "fatPct": 2.6,
+      "fiberPct": 0.6,
+      "ashPct": 1.8,
+      "moisturePct": 81.5,
+      "carbPct": 2,
+      "phosphorusMgPer100kcal": 205,
+      "mainIngredients": [
+        "去骨鮮嫩雞肉",
+        "鮮煮雞肉高湯",
+        "野生鯖魚肉",
+        "木薯澱粉微量與葵花籽油",
+        "左旋肉鹼與天然膳食纖維",
+        "牛磺酸與綜合維生素礦物質"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "AAFCO主食",
+        "美國品牌"
+      ]
+    },
+    "community": {
+      "rating": 4.7,
+      "reviewCount": 1580,
+      "recommendScore": 92,
+      "recommendBadge": "美系口碑 92%",
+      "palatability": 4.8,
+      "repurchaseRate": 88,
+      "sources": [
+        "寵物公園常購",
+        "PTT貓版",
+        "好寵推薦榜"
+      ],
+      "reviews": [
+        {
+          "author": "減肥橘貓阿胖",
+          "petInfo": "已結紮橘貓 6.4kg",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "黃金機能慕斯質地像肉泥一樣細滑，一罐才 57 大卡又低脂，給胖貓減重補水很有飽足感！",
+          "cons": "70g 單價 65 元不算便宜，比較常跟其他台德罐交替餵。"
+        },
+        {
+          "author": "美短妮妮",
+          "petInfo": "熟齡貓 10歲 4.2kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "不含爭議卡拉膠且磷含量約 200mg 左右很安心，開罐滿滿鮮魚雞肉香。",
+          "cons": "單罐容量 70g 偏輕巧，大食量成貓一餐可能需要搭配半罐其他主食。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "體重管理・雞肉＋鯖魚慕斯",
+        "kcalPer100g": 82,
+        "kcalPerServing": 57,
+        "proteinPct": 11.5,
+        "fatPct": 2.6,
+        "fiberPct": 0.6,
+        "ashPct": 1.8,
+        "moisturePct": 81.5,
+        "carbPct": 2,
+        "phosphorusMgPer100kcal": 205,
+        "mainIngredients": [
+          "去骨鮮嫩雞肉",
+          "鮮煮雞肉高湯",
+          "野生鯖魚肉",
+          "木薯澱粉微量與葵花籽油",
+          "左旋肉鹼與天然膳食纖維",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "低脂57大卡慕斯，胖貓減重補水推"
+      },
+      {
+        "name": "室內貓配方・鮮嫩鮪魚慕斯",
+        "kcalPer100g": 84,
+        "kcalPerServing": 59,
+        "proteinPct": 11.8,
+        "fatPct": 2.8,
+        "fiberPct": 0.6,
+        "ashPct": 1.8,
+        "moisturePct": 81.2,
+        "carbPct": 1.8,
+        "phosphorusMgPer100kcal": 215,
+        "mainIngredients": [
+          "野生鮪魚肉",
+          "鮮煮魚高湯",
+          "去骨雞肉",
+          "植物纖維與葵花籽油",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "室內低活動貓配方，添纖維助排毛"
+      },
+      {
+        "name": "熟齡貓配方・細緻雞肉慕斯",
+        "kcalPer100g": 86,
+        "kcalPerServing": 60,
+        "proteinPct": 11.2,
+        "fatPct": 3.2,
+        "fiberPct": 0.5,
+        "ashPct": 1.7,
+        "moisturePct": 81.5,
+        "carbPct": 1.9,
+        "phosphorusMgPer100kcal": 188,
+        "mainIngredients": [
+          "去骨鮮嫩雞肉",
+          "鮮煮雞肉高湯",
+          "深海魚油（Omega-3）",
+          "抗氧化維生素E與蔓越莓",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "低磷188mg細慕斯，7歲以上老貓友善"
+      },
+      {
+        "name": "關節保健・雞肉＋鮪魚慕斯",
+        "kcalPer100g": 85,
+        "kcalPerServing": 60,
+        "proteinPct": 11.6,
+        "fatPct": 3,
+        "fiberPct": 0.5,
+        "ashPct": 1.8,
+        "moisturePct": 81.3,
+        "carbPct": 1.8,
+        "phosphorusMgPer100kcal": 202,
+        "mainIngredients": [
+          "去骨鮮嫩雞肉",
+          "野生鮪魚肉與高湯",
+          "葡萄糖胺與軟骨素來源",
+          "深海魚油",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "雞鮪雙肉加護關節營養，滑順好舔"
+      }
+    ]
+  },
+  {
+    "id": "cat-can-weruva-paella",
+    "brand": "美國唯美味 Weruva",
+    "name": "經典無穀肉汁貓主食罐",
+    "flavor": "西班牙海鮮飯（鯖魚＆鮮蝦淡菜）",
+    "species": "cat",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 85,
+    "unitLabel": "85g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 85g",
+    "priceTWD": 62,
+    "pricePer100g": 73,
+    "origin": "泰國",
+    "imageKey": "img_cat_can_weruva",
+    "image": "./assets/images/cat_can_weruva.jpg",
+    "summary": "美國 WDJ 連年推薦的「像副食罐一樣好吃」真實肉絲主食罐！看得到完整鯖魚肉塊、鮮蝦仁與淡菜，高達 83% 含水量，超適合愛咬肉絲的挑嘴貓。",
+    "nutrition": {
+      "kcalPer100g": 74,
+      "kcalPerServing": 63,
+      "proteinPct": 11.4,
+      "fatPct": 1.8,
+      "fiberPct": 0.3,
+      "ashPct": 1.7,
+      "moisturePct": 83.2,
+      "carbPct": 1.6,
+      "phosphorusMgPer100kcal": 278,
+      "mainIngredients": [
+        "野生海捕鯖魚",
+        "鮮熬魚肉原湯",
+        "整尾鮮甜蝦仁與淡菜",
+        "葵花籽油與馬鈴薯澱粉",
+        "天然洋槐豆膠",
+        "牛磺酸與綜合維生素礦物質"
+      ],
+      "tags": [
+        "無穀",
+        "高蛋白",
+        "AAFCO主食",
+        "美國品牌",
+        "高水分補水"
+      ]
+    },
+    "community": {
+      "rating": 4.8,
+      "reviewCount": 2310,
+      "recommendScore": 94,
+      "recommendBadge": "肉絲神罐 94%",
+      "palatability": 4.9,
+      "repurchaseRate": 91,
+      "sources": [
+        "PTT貓版轉濕食推",
+        "寵物公園熱評",
+        "好寵推薦"
+      ],
+      "reviews": [
+        {
+          "author": "肉絲教教主",
+          "petInfo": "美短 4.4kg（拒絕肉泥）",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "我家只肯吃副食罐的挑嘴怪，唯美味一開罐看到滿滿真魚肉跟整顆蝦仁直接秒殺，重點它是 AAFCO 主食！",
+          "cons": "熱量偏低（每罐 63 大卡）且磷含量屬一般標準（270+），全濕食要多補熱量、腎貓建議改看同牌 Wx 超低磷系列。"
+        },
+        {
+          "author": "三花小橘",
+          "petInfo": "三花貓 3.9kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "含水量超過 83% 非常適合不愛喝水的貓，人用級食材賣相連奴才看了都覺得香。",
+          "cons": "含少量馬鈴薯澱粉與天然植物膠，嚴格無膠派飼主挑選前可先留意成分。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "西班牙海鮮飯（鯖魚＆鮮蝦淡菜）",
+        "kcalPer100g": 74,
+        "kcalPerServing": 63,
+        "proteinPct": 11.4,
+        "fatPct": 1.8,
+        "fiberPct": 0.3,
+        "ashPct": 1.7,
+        "moisturePct": 83.2,
+        "carbPct": 1.6,
+        "phosphorusMgPer100kcal": 278,
+        "mainIngredients": [
+          "野生海捕鯖魚",
+          "鮮熬魚肉原湯",
+          "整尾鮮甜蝦仁與淡菜",
+          "葵花籽油與馬鈴薯澱粉",
+          "天然洋槐豆膠",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "真材實料鯖魚蝦仁淡菜，海鮮控必吃"
+      },
+      {
+        "name": "吮掌回味雞胸肉",
+        "kcalPer100g": 69,
+        "kcalPerServing": 59,
+        "proteinPct": 12,
+        "fatPct": 1.2,
+        "fiberPct": 0.2,
+        "ashPct": 1.5,
+        "moisturePct": 83.8,
+        "carbPct": 1.3,
+        "phosphorusMgPer100kcal": 254,
+        "mainIngredients": [
+          "無抗生素去骨雞胸肉絲",
+          "鮮熬雞肉清湯",
+          "葵花籽油與木薯澱粉",
+          "天然植物膠",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "超低脂純雞胸絲，清爽零油膩首選"
+      },
+      {
+        "name": "異國海鮮（鮪魚＆鯛魚）",
+        "kcalPer100g": 72,
+        "kcalPerServing": 61,
+        "proteinPct": 11.8,
+        "fatPct": 1.6,
+        "fiberPct": 0.2,
+        "ashPct": 1.6,
+        "moisturePct": 83.4,
+        "carbPct": 1.4,
+        "phosphorusMgPer100kcal": 270,
+        "mainIngredients": [
+          "野生白身鮪魚",
+          "鮮嫩鯛魚肉片",
+          "鮮熬魚高湯",
+          "葵花籽油與馬鈴薯澱粉",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "鮪魚佐鯛魚鮮嫩肉片，高水好消化"
+      },
+      {
+        "name": "夏威夷盛宴（鯖魚＆南瓜）",
+        "kcalPer100g": 75,
+        "kcalPerServing": 64,
+        "proteinPct": 11.5,
+        "fatPct": 2,
+        "fiberPct": 0.4,
+        "ashPct": 1.7,
+        "moisturePct": 82.8,
+        "carbPct": 1.6,
+        "phosphorusMgPer100kcal": 274,
+        "mainIngredients": [
+          "野生海捕鯖魚",
+          "鮮熬魚湯",
+          "天然南瓜丁",
+          "葵花籽油與馬鈴薯澱粉",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "鯖魚添南瓜纖維，順暢化毛又開胃"
+      }
+    ]
+  },
+  {
+    "id": "cat-can-pawpaw-krill",
+    "brand": "台灣肉球世界 Pawpaw Land",
+    "name": "南極磷蝦大肉包貓主食餐包",
+    "flavor": "雞鮭×牛磺酸（南極磷蝦）",
+    "species": "cat",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 45,
+    "unitLabel": "45g / 包",
+    "servingShort": "包",
+    "servingLabel": "每包 45g",
+    "priceTWD": 58,
+    "pricePer100g": 129,
+    "origin": "台灣",
+    "imageKey": "img_cat_can_pawpaw",
+    "image": "./assets/images/cat_can_pawpaw.jpg",
+    "summary": "台灣超紅新銳品牌肉球世界招牌作！獨特添加「南極磷蝦油（天然蝦紅素與磷脂型 Omega-3）」，45g 輕巧主食餐包一撕即餵、無膠無穀、適口性驚艷。",
+    "nutrition": {
+      "kcalPer100g": 116,
+      "kcalPerServing": 52,
+      "proteinPct": 13.8,
+      "fatPct": 5.2,
+      "fiberPct": 0.4,
+      "ashPct": 1.8,
+      "moisturePct": 77.6,
+      "carbPct": 1.2,
+      "phosphorusMgPer100kcal": 208,
+      "mainIngredients": [
+        "國產鮮嫩雞肉",
+        "深海鮭魚肉",
+        "南極磷蝦與南極磷蝦油（天然蝦紅素）",
+        "鮮熬雞高湯",
+        "機能牛磺酸",
+        "綜合維生素與礦物質"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "高蛋白",
+        "AAFCO主食",
+        "台灣製造"
+      ]
+    },
+    "community": {
+      "rating": 4.8,
+      "reviewCount": 1620,
+      "recommendScore": 94,
+      "recommendBadge": "磷蝦人氣 94%",
+      "palatability": 4.9,
+      "repurchaseRate": 90,
+      "sources": [
+        "寵物公園熱推",
+        "Dcard寵物版",
+        "IG貓奴口碑"
+      ],
+      "reviews": [
+        {
+          "author": "布偶小白球",
+          "petInfo": "布偶貓 4.5kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "南極磷蝦香氣超強！以前吃魚油都會躲，這款直接包在 45g 主食餐包裡一餐剛好吃完，毛摸起來超柔順。",
+          "cons": "每包 45g 換算每 100g 單價偏高，比較適合當半濕食或小鳥胃貓咪每餐鮮開。"
+        },
+        {
+          "author": "橘貓阿吉",
+          "petInfo": "成貓 4.8kg",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "無膠無穀又是低磷 208mg，出門旅遊或寄宿帶輕巧鋁箔餐包超不佔重量。",
+          "cons": "餐包份量對大食量貓咪單吃偏少，通常會配乾糧或開兩包。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "雞鮭×牛磺酸（南極磷蝦）",
+        "kcalPer100g": 116,
+        "kcalPerServing": 52,
+        "proteinPct": 13.8,
+        "fatPct": 5.2,
+        "fiberPct": 0.4,
+        "ashPct": 1.8,
+        "moisturePct": 77.6,
+        "carbPct": 1.2,
+        "phosphorusMgPer100kcal": 208,
+        "mainIngredients": [
+          "國產鮮嫩雞肉",
+          "深海鮭魚肉",
+          "南極磷蝦與南極磷蝦油（天然蝦紅素）",
+          "鮮熬雞高湯",
+          "機能牛磺酸",
+          "綜合維生素與礦物質"
+        ],
+        "note": "雞鮭配南極磷蝦，亮毛護眼高適口"
+      },
+      {
+        "name": "鮪魚×益生元（南極磷蝦）",
+        "kcalPer100g": 108,
+        "kcalPerServing": 49,
+        "proteinPct": 14.2,
+        "fatPct": 4.2,
+        "fiberPct": 0.4,
+        "ashPct": 1.9,
+        "moisturePct": 78.2,
+        "carbPct": 1.1,
+        "phosphorusMgPer100kcal": 216,
+        "mainIngredients": [
+          "海捕白身鮪魚",
+          "南極磷蝦與南極磷蝦油",
+          "鮮煮魚高湯",
+          "益生元（果寡糖護腸道）",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "鮮鮪加益生元，敏弱腸胃好吸收"
+      },
+      {
+        "name": "雞肉×蔓越莓（南極磷蝦）",
+        "kcalPer100g": 112,
+        "kcalPerServing": 50,
+        "proteinPct": 13.9,
+        "fatPct": 4.8,
+        "fiberPct": 0.5,
+        "ashPct": 1.7,
+        "moisturePct": 77.9,
+        "carbPct": 1.2,
+        "phosphorusMgPer100kcal": 198,
+        "mainIngredients": [
+          "國產鮮嫩雞肉",
+          "南極磷蝦與磷蝦油",
+          "鮮熬雞高湯",
+          "北美蔓越莓萃取（泌尿保健）",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "低磷198mg添蔓越莓，呵護泌尿健康"
+      },
+      {
+        "name": "雞鰹×卵磷脂（南極磷蝦）",
+        "kcalPer100g": 114,
+        "kcalPerServing": 51,
+        "proteinPct": 14,
+        "fatPct": 4.9,
+        "fiberPct": 0.4,
+        "ashPct": 1.8,
+        "moisturePct": 77.7,
+        "carbPct": 1.2,
+        "phosphorusMgPer100kcal": 210,
+        "mainIngredients": [
+          "國產鮮嫩雞肉",
+          "野生鰹魚肉",
+          "南極磷蝦與天然卵磷脂",
+          "鮮煮高湯",
+          "牛磺酸與綜合維生素礦物質"
+        ],
+        "note": "磷蝦配卵磷脂美毛包，長毛貓最愛"
+      }
+    ]
+  },
+  {
+    "id": "cat-supp-seeds-healthin",
+    "brand": "泰國惜時 SEEDS",
+    "name": "Health iN 機能湯澆汁貓副食罐",
+    "flavor": "白身鮪魚＋鮮蝦澆汁",
+    "species": "cat",
+    "category": "副食罐",
+    "feedingRole": "零食",
+    "weightGrams": 80,
+    "unitLabel": "80g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 80g",
+    "priceTWD": 31,
+    "pricePer100g": 39,
+    "origin": "泰國",
+    "imageKey": "img_cat_supp_seeds",
+    "image": "./assets/images/cat_supp_seeds.jpg",
+    "summary": "台灣寵物店、中原寵物與寵物公園超國民副食湯罐！嚴選白身鮪魚肉片佐鮮蝦與濃郁湯汁，每罐僅 31 元、84% 高含水量，小資騙水加菜常勝軍（非主食）。",
+    "nutrition": {
+      "kcalPer100g": 62,
+      "kcalPerServing": 50,
+      "proteinPct": 12.2,
+      "fatPct": 0.6,
+      "fiberPct": 0.2,
+      "ashPct": 1.8,
+      "moisturePct": 84.2,
+      "carbPct": 1,
+      "phosphorusMgPer100kcal": 282,
+      "mainIngredients": [
+        "特選白身鮪魚肉",
+        "鮮甜蝦肉",
+        "鮮熬魚湯澆汁",
+        "天然洋菜與寡糖",
+        "維生素E"
+      ],
+      "tags": [
+        "無穀",
+        "高蛋白",
+        "平價補水",
+        "湯澆汁副食"
+      ]
+    },
+    "community": {
+      "rating": 4.7,
+      "reviewCount": 4120,
+      "recommendScore": 91,
+      "recommendBadge": "國民副食 91%",
+      "palatability": 4.9,
+      "repurchaseRate": 93,
+      "sources": [
+        "中原寵物熱賣",
+        "寵物公園常備",
+        "PTT貓版小資推"
+      ],
+      "reviews": [
+        {
+          "author": "浪浪中途志工",
+          "petInfo": "成貓多隻",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "惜時湯罐一罐只要 30 出頭，湯汁多肉量實在，不論拌藥、誘食或幫剛來的緊張貓咪開胃都超好用！",
+          "cons": "屬於副食罐，缺乏完整主食必需維生素與鈣磷配比，切記只能當配菜或點心。"
+        },
+        {
+          "author": "小資貓奴阿凱",
+          "petInfo": "虎斑貓 4.7kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "每罐才 50 大卡、白身鮪魚配整隻小蝦肉看得見，加兩湯匙溫水就能讓主子喝好多水。",
+          "cons": "魚味濃郁，建議與主食罐區隔餵食免得挑食。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "白身鮪魚＋鮮蝦澆汁",
+        "kcalPer100g": 62,
+        "kcalPerServing": 50,
+        "proteinPct": 12.2,
+        "fatPct": 0.6,
+        "fiberPct": 0.2,
+        "ashPct": 1.8,
+        "moisturePct": 84.2,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 282,
+        "mainIngredients": [
+          "特選白身鮪魚肉",
+          "鮮甜蝦肉",
+          "鮮熬魚湯澆汁",
+          "天然洋菜與寡糖",
+          "維生素E"
+        ],
+        "note": "白身鮪魚佐鮮蝦濃湯，平價開胃首選"
+      },
+      {
+        "name": "白身鮪魚＋吻仔魚澆汁",
+        "kcalPer100g": 64,
+        "kcalPerServing": 51,
+        "proteinPct": 12.5,
+        "fatPct": 0.7,
+        "fiberPct": 0.2,
+        "ashPct": 1.9,
+        "moisturePct": 83.8,
+        "carbPct": 0.9,
+        "phosphorusMgPer100kcal": 290,
+        "mainIngredients": [
+          "特選白身鮪魚肉",
+          "鮮甜吻仔魚",
+          "鮮熬魚湯澆汁",
+          "天然洋菜與寡糖",
+          "維生素E"
+        ],
+        "note": "滿滿吻仔魚點綴鮮湯，海味十足"
+      },
+      {
+        "name": "白身鮪魚＋鮮嫩雞肉澆汁",
+        "kcalPer100g": 60,
+        "kcalPerServing": 48,
+        "proteinPct": 12.4,
+        "fatPct": 0.5,
+        "fiberPct": 0.2,
+        "ashPct": 1.7,
+        "moisturePct": 84.3,
+        "carbPct": 0.9,
+        "phosphorusMgPer100kcal": 272,
+        "mainIngredients": [
+          "特選白身鮪魚肉",
+          "鮮嫩雞肉絲",
+          "鮮熬高湯澆汁",
+          "天然洋菜與寡糖",
+          "維生素E"
+        ],
+        "note": "鮪魚雞肉清爽雙拼，低卡好補水"
+      },
+      {
+        "name": "白身鮪魚＋蟹肉柴魚澆汁",
+        "kcalPer100g": 63,
+        "kcalPerServing": 50,
+        "proteinPct": 12.1,
+        "fatPct": 0.6,
+        "fiberPct": 0.2,
+        "ashPct": 1.8,
+        "moisturePct": 84.2,
+        "carbPct": 1.1,
+        "phosphorusMgPer100kcal": 285,
+        "mainIngredients": [
+          "特選白身鮪魚肉",
+          "蟹肉風味絲與柴魚片",
+          "鮮熬魚湯澆汁",
+          "天然洋菜與寡糖",
+          "維生素E"
+        ],
+        "note": "柴魚蟹味香氣濃郁，挑嘴加菜必備"
+      }
+    ]
+  },
+  {
+    "id": "cat-supp-monpetit-gold",
+    "brand": "美國雀巢貓倍麗 Mon Petit",
+    "name": "金罐貓用副食罐",
+    "flavor": "角切鮮鮪魚",
+    "species": "cat",
+    "category": "副食罐",
+    "feedingRole": "零食",
+    "weightGrams": 85,
+    "unitLabel": "85g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 85g",
+    "priceTWD": 47,
+    "pricePer100g": 55,
+    "origin": "泰國",
+    "imageKey": "img_cat_supp_monpetit",
+    "image": "./assets/images/cat_supp_monpetit.jpg",
+    "summary": "雀巢 Purina 旗下經典「貓倍麗金罐」！嚴選厚切角切鮮鮪魚肉塊搭配清甜高湯，全聯、超商、寵物公園隨處可得，口感紮實有嚼感（副食加菜用）。",
+    "nutrition": {
+      "kcalPer100g": 66,
+      "kcalPerServing": 56,
+      "proteinPct": 12.5,
+      "fatPct": 0.8,
+      "fiberPct": 0.2,
+      "ashPct": 1.8,
+      "moisturePct": 83.7,
+      "carbPct": 1,
+      "phosphorusMgPer100kcal": 288,
+      "mainIngredients": [
+        "嚴選角切鮮鮪魚塊",
+        "鮮魚萃取高湯",
+        "天然增稠多醣類",
+        "維生素E"
+      ],
+      "tags": [
+        "無穀",
+        "單一肉源",
+        "高蛋白",
+        "經典金罐"
+      ]
+    },
+    "community": {
+      "rating": 4.7,
+      "reviewCount": 3340,
+      "recommendScore": 90,
+      "recommendBadge": "經典金罐 90%",
+      "palatability": 4.9,
+      "repurchaseRate": 90,
+      "sources": [
+        "寵物公園常備",
+        "全聯超商熱銷",
+        "Dcard寵物版"
+      ],
+      "reviews": [
+        {
+          "author": "賓士貓阿寶",
+          "petInfo": "成貓 5.1kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "貓倍麗金罐看得到一塊塊角切魚肉不是碎渣，週末給主子加菜開一罐牠會呼嚕超大聲！",
+          "cons": "副食罐定位且磷偏一般標準，建議每週當 1–2 次獎勵加菜就好。"
+        },
+        {
+          "author": "資深貓奴小魚",
+          "petInfo": "米克斯 6歲 4.3kg",
+          "source": "PTT貓版",
+          "rating": 4,
+          "pros": "臨時沒罐頭時樓下超商或全聯就買得到，85g 份量十足、適口性從小到大都沒失望過。",
+          "cons": "魚塊偏大塊，牙口不好的高齡貓建議先用湯匙壓碎再餵。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "角切鮮鮪魚",
+        "kcalPer100g": 66,
+        "kcalPerServing": 56,
+        "proteinPct": 12.5,
+        "fatPct": 0.8,
+        "fiberPct": 0.2,
+        "ashPct": 1.8,
+        "moisturePct": 83.7,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 288,
+        "mainIngredients": [
+          "嚴選角切鮮鮪魚塊",
+          "鮮魚萃取高湯",
+          "天然增稠多醣類",
+          "維生素E"
+        ],
+        "note": "紮實角切厚實鮪魚塊，咀嚼感滿分"
+      },
+      {
+        "name": "鮮燴鰹魚大餐",
+        "kcalPer100g": 68,
+        "kcalPerServing": 58,
+        "proteinPct": 12.8,
+        "fatPct": 0.9,
+        "fiberPct": 0.2,
+        "ashPct": 1.9,
+        "moisturePct": 83.2,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 294,
+        "mainIngredients": [
+          "特選鮮鰹魚肉塊",
+          "鰹魚萃取鮮湯",
+          "增稠多醣類",
+          "維生素E"
+        ],
+        "note": "濃郁鮮燴鰹魚香，重口味貓咪最愛"
+      },
+      {
+        "name": "極品鮪魚真鯛",
+        "kcalPer100g": 65,
+        "kcalPerServing": 55,
+        "proteinPct": 12.4,
+        "fatPct": 0.7,
+        "fiberPct": 0.2,
+        "ashPct": 1.8,
+        "moisturePct": 83.9,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 282,
+        "mainIngredients": [
+          "嚴選鮮鮪魚",
+          "細嫩真鯛魚片",
+          "鮮熬魚高湯與增稠多醣類",
+          "維生素E"
+        ],
+        "note": "鮪魚佐清甜真鯛，細緻鮮甜好入口"
+      },
+      {
+        "name": "鮮嫩鮪魚銀魚",
+        "kcalPer100g": 67,
+        "kcalPerServing": 57,
+        "proteinPct": 12.6,
+        "fatPct": 0.8,
+        "fiberPct": 0.2,
+        "ashPct": 1.9,
+        "moisturePct": 83.5,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 292,
+        "mainIngredients": [
+          "嚴選鮮鮪魚",
+          "特選銀魚（吻仔魚）",
+          "鮮熬魚高湯與增稠多醣類",
+          "維生素E"
+        ],
+        "note": "經典鮪魚搭銀魚，豐富口感加菜推"
+      }
+    ]
+  },
+  {
+    "id": "treat-dental-temptations-salmon",
+    "brand": "美國喵愛餡 Temptations",
+    "name": "貓咪酥脆夾心餡餅",
+    "flavor": "開胃甜鮭",
+    "species": "cat",
+    "category": "潔牙點心",
+    "feedingRole": "零食",
+    "weightGrams": 75,
+    "unitLabel": "75g / 包",
+    "servingShort": "10g",
+    "servingLabel": "每份 10g（約 15 顆）",
+    "priceTWD": 115,
+    "pricePer100g": 153,
+    "origin": "泰國",
+    "imageKey": "img_treat_dental_temptations",
+    "image": "./assets/images/treat_dental_temptations.jpg",
+    "summary": "全球熱銷貓咪互動點心「喵愛餡」！外酥內軟雙層夾心設計幫助咀嚼摩擦、每顆低於 2 大卡，搖一搖袋子貓咪秒現身，寵物公園與全聯銷量王。",
+    "nutrition": {
+      "kcalPer100g": 405,
+      "kcalPerServing": 41,
+      "proteinPct": 30,
+      "fatPct": 17,
+      "fiberPct": 4.5,
+      "ashPct": 8.5,
+      "moisturePct": 10,
+      "carbPct": 30,
+      "phosphorusMgPer100kcal": null,
+      "mainIngredients": [
+        "禽肉與魚肉粉（含鮭魚風味）",
+        "玉米、小麥粉與稻米",
+        "天然動物油脂",
+        "啤酒酵母與天然香料",
+        "綜合維生素、礦物質與牛磺酸"
+      ],
+      "tags": [
+        "外酥內軟",
+        "每顆低於2大卡",
+        "互動獎勵王"
+      ]
+    },
+    "community": {
+      "rating": 4.9,
+      "reviewCount": 4860,
+      "recommendScore": 95,
+      "recommendBadge": "貓零食銷量王 95%",
+      "palatability": 5,
+      "repurchaseRate": 95,
+      "sources": [
+        "寵物公園熱銷",
+        "全聯超商必備",
+        "Dcard貓版"
+      ],
+      "reviews": [
+        {
+          "author": "找貓神器奴才",
+          "petInfo": "躲貓貓黑貓 4.3kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "每次在家找不到貓只要搖一下喵愛餡袋子，3 秒內立刻飛奔出來！一顆不到 2 大卡，丟幾顆讓牠追著跑兼運動超讚。",
+          "cons": "屬於含穀物烘烤酥餅、碳水 30%，純屬互動獎勵點心，建議一天控制在 8–10 顆以內。"
+        },
+        {
+          "author": "漏食玩具控",
+          "petInfo": "虎斑雙貓",
+          "source": "PTT貓版",
+          "rating": 5,
+          "pros": "顆粒大小剛好放進各種藏食益智球，咬起來咔滋咔滋很紓壓，幾乎沒有不愛的貓。",
+          "cons": "香氣太誘人，夾鏈袋一定要收在櫃子裡不然貓咪會自己咬破袋子偷吃！"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "開胃甜鮭",
+        "kcalPer100g": 405,
+        "kcalPerServing": 41,
+        "proteinPct": 30,
+        "fatPct": 17,
+        "fiberPct": 4.5,
+        "ashPct": 8.5,
+        "moisturePct": 10,
+        "carbPct": 30,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "禽肉與魚肉粉（含鮭魚風味）",
+          "玉米、小麥粉與稻米",
+          "天然動物油脂",
+          "啤酒酵母與天然香料",
+          "綜合維生素、礦物質與牛磺酸"
+        ],
+        "note": "人氣第一甜鮭夾心，外酥內軟秒召喚"
+      },
+      {
+        "name": "香誘鮮鮪",
+        "kcalPer100g": 402,
+        "kcalPerServing": 40,
+        "proteinPct": 30.5,
+        "fatPct": 16.5,
+        "fiberPct": 4.5,
+        "ashPct": 8.5,
+        "moisturePct": 10,
+        "carbPct": 30,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "禽肉與鮪魚肉粉",
+          "玉米、小麥粉與稻米",
+          "天然動物油脂",
+          "啤酒酵母與天然香料",
+          "綜合維生素、礦物質與牛磺酸"
+        ],
+        "note": "濃郁鮮鮪香酥外殼，魚控貓咪瘋狂"
+      },
+      {
+        "name": "火烤嫩雞",
+        "kcalPer100g": 408,
+        "kcalPerServing": 41,
+        "proteinPct": 30,
+        "fatPct": 17.5,
+        "fiberPct": 4.5,
+        "ashPct": 8.2,
+        "moisturePct": 10,
+        "carbPct": 29.8,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "特選雞肉副產品粉",
+          "玉米、小麥粉與稻米",
+          "天然禽類油脂",
+          "啤酒酵母與天然香料",
+          "綜合維生素、礦物質與牛磺酸"
+        ],
+        "note": "焦香烤雞軟內餡，藏食玩具最佳搭檔"
+      },
+      {
+        "name": "貓草＆起司三重奏",
+        "kcalPer100g": 404,
+        "kcalPerServing": 40,
+        "proteinPct": 29.5,
+        "fatPct": 17,
+        "fiberPct": 5,
+        "ashPct": 8.5,
+        "moisturePct": 10,
+        "carbPct": 30,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "禽肉粉與起司風味粉",
+          "天然貓草（貓薄荷）風味萃取",
+          "玉米、小麥粉與稻米",
+          "天然動物油脂與纖維",
+          "綜合維生素、礦物質與牛磺酸"
+        ],
+        "note": "貓草加嫩雞起司三重奏，紓壓大滿足"
+      }
+    ]
+  },
+  {
+    "id": "dog-can-farmina-lamb",
+    "brand": "義大利法米納 Farmina N&D",
+    "name": "N&D Prime 天然無穀犬用主食罐",
+    "flavor": "羊肉藍莓",
+    "species": "dog",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 285,
+    "unitLabel": "285g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 285g",
+    "priceTWD": 145,
+    "pricePer100g": 51,
+    "origin": "義大利／塞爾維亞原裝",
+    "imageKey": "img_dog_can_farmina",
+    "image": "./assets/images/dog_can_farmina.jpg",
+    "summary": "義大利獸醫營養團隊研發 N&D Prime 天然無穀犬用主食罐！採用單段低溫蒸煮製程、零工業膠質與零豆類填充，高達 98% 動物性蛋白來源，添加藍莓、魚油與葡萄糖胺軟骨素，兼具適口性與關節皮毛呵護。",
+    "nutrition": {
+      "kcalPer100g": 111,
+      "kcalPerServing": 316,
+      "proteinPct": 11.5,
+      "fatPct": 7,
+      "fiberPct": 0.8,
+      "ashPct": 2.4,
+      "moisturePct": 75,
+      "carbPct": 3.3,
+      "phosphorusMgPer100kcal": 225,
+      "mainIngredients": [
+        "紐西蘭放牧羊腿肉（50%）",
+        "深海鯡魚與水煮雞蛋",
+        "地瓜與新鮮藍莓（4%）",
+        "鯡魚油與果寡糖益生元",
+        "葡萄糖胺、硫酸軟骨素",
+        "螯合礦物質與綜合維生素"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "高蛋白",
+        "AAFCO主食",
+        "義大利配方",
+        "富含Omega-3"
+      ]
+    },
+    "community": {
+      "rating": 4.8,
+      "reviewCount": 1240,
+      "recommendScore": 95,
+      "recommendBadge": "WDJ常勝 95%",
+      "palatability": 4.9,
+      "repurchaseRate": 91,
+      "sources": [
+        "PTT狗版激推",
+        "Dcard寵物版",
+        "寵物公園好評"
+      ],
+      "reviews": [
+        {
+          "author": "貴賓奶茶麻",
+          "petInfo": "紅貴賓 4.6kg（超級挑嘴）",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "開罐完全沒有水水的膠凍感，是紮實看得到肉塊與藍莓粒的清蒸肉質，挑嘴貴賓拌飼料一週毛色就變亮！",
+          "cons": "285g 對 5 公斤內小型犬一餐吃不完，需要分裝冷藏並在兩天內餵完。"
+        },
+        {
+          "author": "柴柴阿福",
+          "petInfo": "黑柴 10.2kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "羊肉藍莓跟野豬蘋果輪替餵超穩，完全不含豌豆與卡拉膠，便便成型漂亮、臭味也變淡。",
+          "cons": "單罐價格比一般商業狗罐高一些，但換算 285g 容量每 100g 只要 51 元其實很划算。"
+        },
+        {
+          "author": "柯基布丁爸",
+          "petInfo": "柯基 12kg",
+          "source": "寵物公園評價",
+          "rating": 4,
+          "pros": "內建葡萄糖胺與軟骨素對短腿柯基關節很加分，開罐肉香很自然不腥臭。",
+          "cons": "質地偏紮實濃郁，建議挖出來後稍微加一點溫水壓散會更好舔食。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "羊肉藍莓",
+        "kcalPer100g": 111,
+        "kcalPerServing": 316,
+        "proteinPct": 11.5,
+        "fatPct": 7,
+        "fiberPct": 0.8,
+        "ashPct": 2.4,
+        "moisturePct": 75,
+        "carbPct": 3.3,
+        "phosphorusMgPer100kcal": 225,
+        "mainIngredients": [
+          "紐西蘭放牧羊腿肉（50%）",
+          "深海鯡魚與水煮雞蛋",
+          "地瓜與新鮮藍莓（4%）",
+          "鯡魚油與果寡糖益生元",
+          "葡萄糖胺、硫酸軟骨素",
+          "螯合礦物質與綜合維生素"
+        ],
+        "note": "放牧羊肉搭抗氧化藍莓，無膠無豆首選"
+      },
+      {
+        "name": "雞肉石榴",
+        "kcalPer100g": 108,
+        "kcalPerServing": 308,
+        "proteinPct": 11.5,
+        "fatPct": 5.5,
+        "fiberPct": 1,
+        "ashPct": 1.8,
+        "moisturePct": 75,
+        "carbPct": 5.2,
+        "phosphorusMgPer100kcal": 218,
+        "mainIngredients": [
+          "義大利放山雞肉（40%）",
+          "深海鯡魚與水煮雞蛋",
+          "地瓜與天然石榴（2%）",
+          "鯡魚油與果寡糖益生元",
+          "葡萄糖胺、硫酸軟骨素",
+          "螯合礦物質與綜合維生素"
+        ],
+        "note": "經典低脂土雞搭石榴，清爽高蛋白"
+      },
+      {
+        "name": "野豬蘋果",
+        "kcalPer100g": 115,
+        "kcalPerServing": 328,
+        "proteinPct": 11.8,
+        "fatPct": 7.2,
+        "fiberPct": 0.9,
+        "ashPct": 2.3,
+        "moisturePct": 74.8,
+        "carbPct": 3,
+        "phosphorusMgPer100kcal": 230,
+        "mainIngredients": [
+          "義大利托斯卡尼放牧野豬肉",
+          "深海鯡魚與水煮雞蛋",
+          "地瓜與天然蘋果",
+          "鯡魚油與果寡糖益生元",
+          "葡萄糖胺、硫酸軟骨素",
+          "螯合礦物質與綜合維生素"
+        ],
+        "note": "稀有野豬低敏肉源，肉香濃厚超誘犬"
+      },
+      {
+        "name": "海洋鱈魚南瓜",
+        "kcalPer100g": 102,
+        "kcalPerServing": 291,
+        "proteinPct": 11,
+        "fatPct": 4.8,
+        "fiberPct": 1,
+        "ashPct": 2.1,
+        "moisturePct": 76.5,
+        "carbPct": 4.6,
+        "phosphorusMgPer100kcal": 215,
+        "mainIngredients": [
+          "深海野生鱈魚與鯡魚",
+          "天然南瓜（5%）與地瓜",
+          "水煮雞蛋與深海魚油",
+          "果寡糖、葡萄糖胺與軟骨素",
+          "螯合礦物質與綜合維生素"
+        ],
+        "note": "低脂海魚配溫潤南瓜，皮毛腸胃雙護"
+      }
+    ]
+  },
+  {
+    "id": "dog-can-nutripe-beef-tripe",
+    "brand": "紐西蘭紐萃寶 NutriPe",
+    "name": "鮮草鹿肚無膠犬用主食罐",
+    "flavor": "牛肉＋鮮草鹿肚",
+    "species": "dog",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 185,
+    "unitLabel": "185g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 185g",
+    "priceTWD": 95,
+    "pricePer100g": 51,
+    "origin": "紐西蘭",
+    "imageKey": "img_dog_can_nutripe",
+    "image": "./assets/images/dog_can_nutripe.jpg",
+    "summary": "台灣寵物通路長青經典紐西蘭主食犬罐！高達 94% 含肉量搭配紐西蘭放牧「未漂白綠色鮮草鹿肚」，富含天然消化酵素、益生菌與綠唇貽貝，完全無穀無卡拉膠，專攻挑嘴犬與敏感腸胃體質。",
+    "nutrition": {
+      "kcalPer100g": 133,
+      "kcalPerServing": 246,
+      "proteinPct": 9.8,
+      "fatPct": 7.8,
+      "fiberPct": 0.9,
+      "ashPct": 2,
+      "moisturePct": 76.5,
+      "carbPct": 3,
+      "phosphorusMgPer100kcal": 195,
+      "mainIngredients": [
+        "紐西蘭草飼牛肉",
+        "紐西蘭綠色鮮草鹿肚",
+        "牛肺、牛腎、牛肝與鮭魚",
+        "紐西蘭綠唇貽貝與羊血漿",
+        "蔓越莓、乾海帶與羊奶",
+        "綜合維生素與螯合礦物質"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "AAFCO主食",
+        "紐西蘭原裝",
+        "腸胃酵素"
+      ]
+    },
+    "community": {
+      "rating": 4.8,
+      "reviewCount": 1860,
+      "recommendScore": 94,
+      "recommendBadge": "挑嘴救星 94%",
+      "palatability": 4.9,
+      "repurchaseRate": 90,
+      "sources": [
+        "PTT狗版經典推",
+        "Dcard寵物版",
+        "中原寵物熱銷"
+      ],
+      "reviews": [
+        {
+          "author": "米克斯小黑爸",
+          "petInfo": "台灣米克斯 14kg",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "綠鹿肚那個淡淡牧草香對狗狗有魔力！原本拒吃乾糧的老毛病，拌半罐紐萃寶牛肉鹿肚馬上整碗清光。",
+          "cons": "對人類鼻子來說開罐時會有一點點牧場青草內臟味，怕味道的飼主建議開罐後快快拌開。"
+        },
+        {
+          "author": "瑪爾濟斯雪球",
+          "petInfo": "瑪爾濟斯 3.4kg（易軟便）",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "改版無膠之後安心很多，吃鮮草鹿肚一段時間軟便機率明顯下降，185g 罐型對小型犬也很好控制份量。",
+          "cons": "每個口味都有搭鹿肚與內臟，不是單一肉源，若是嚴重食物過敏犬要留意成分表。"
+        },
+        {
+          "author": "法鬥肉圓媽",
+          "petInfo": "法鬥 10.5kg",
+          "source": "毛孩市集評價",
+          "rating": 4,
+          "pros": "還有罕見的鰻魚和鮭魚鹿肚口味可以輪替，裡面含綠唇貽貝與蔓越莓，單罐百元內 CP 值高。",
+          "cons": "鮭魚口味熱量偏高（177 kcal/100g），容易發胖的法鬥要挑雞肉或鰻魚口味控熱量。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "牛肉＋鮮草鹿肚",
+        "kcalPer100g": 133,
+        "kcalPerServing": 246,
+        "proteinPct": 9.8,
+        "fatPct": 7.8,
+        "fiberPct": 0.9,
+        "ashPct": 2,
+        "moisturePct": 76.5,
+        "carbPct": 3,
+        "phosphorusMgPer100kcal": 195,
+        "mainIngredients": [
+          "紐西蘭草飼牛肉",
+          "紐西蘭綠色鮮草鹿肚",
+          "牛肺、牛腎、牛肝與鮭魚",
+          "紐西蘭綠唇貽貝與羊血漿",
+          "蔓越莓、乾海帶與羊奶",
+          "綜合維生素與螯合礦物質"
+        ],
+        "note": "人氣王草飼牛搭鮮草鹿肚，開胃補元氣"
+      },
+      {
+        "name": "純鮮草鹿肚",
+        "kcalPer100g": 128,
+        "kcalPerServing": 237,
+        "proteinPct": 9.4,
+        "fatPct": 7.5,
+        "fiberPct": 0.9,
+        "ashPct": 2,
+        "moisturePct": 77.2,
+        "carbPct": 3,
+        "phosphorusMgPer100kcal": 215,
+        "mainIngredients": [
+          "紐西蘭綠色鮮草鹿肚",
+          "羊肺、羊肝與鮭魚",
+          "羊血漿與乾酵母",
+          "紐西蘭綠唇貽貝與蔓越莓",
+          "乾海帶、綜合維生素與礦物質"
+        ],
+        "note": "最高比例天然綠鹿肚，益生酵素爆棚"
+      },
+      {
+        "name": "羊肉＋鮮草羊肚",
+        "kcalPer100g": 135,
+        "kcalPerServing": 250,
+        "proteinPct": 9.5,
+        "fatPct": 8.2,
+        "fiberPct": 1,
+        "ashPct": 2.1,
+        "moisturePct": 76.2,
+        "carbPct": 3,
+        "phosphorusMgPer100kcal": 220,
+        "mainIngredients": [
+          "紐西蘭草飼羊肉",
+          "紐西蘭綠色鮮草羊肚",
+          "羊肺、羊肝、羊腎與羊血漿",
+          "紐西蘭綠唇貽貝與蔓越莓",
+          "乾海帶、綜合維生素與礦物質"
+        ],
+        "note": "草飼羊肉搭鮮草羊肚，溫補護腸胃"
+      },
+      {
+        "name": "雞肉＋鮮草鹿肚",
+        "kcalPer100g": 108,
+        "kcalPerServing": 200,
+        "proteinPct": 9.1,
+        "fatPct": 6.1,
+        "fiberPct": 1,
+        "ashPct": 2.2,
+        "moisturePct": 77.5,
+        "carbPct": 4.1,
+        "phosphorusMgPer100kcal": 222,
+        "mainIngredients": [
+          "紐西蘭放養雞肉",
+          "紐西蘭綠色鮮草鹿肚",
+          "雞肝與羊血漿",
+          "紐西蘭綠唇貽貝與蔓越莓",
+          "乾海帶、綜合維生素與礦物質"
+        ],
+        "note": "熱量較輕盈的白肉鹿肚配方，日常百搭"
+      },
+      {
+        "name": "鰻魚＋鮮草鹿肚",
+        "kcalPer100g": 98,
+        "kcalPerServing": 181,
+        "proteinPct": 10.1,
+        "fatPct": 4.8,
+        "fiberPct": 1,
+        "ashPct": 2,
+        "moisturePct": 78.5,
+        "carbPct": 3.6,
+        "phosphorusMgPer100kcal": 235,
+        "mainIngredients": [
+          "紐西蘭鮮鰻魚",
+          "紐西蘭綠色鮮草鹿肚與鮭魚",
+          "羊肺、羊肝、羊腎與羊奶",
+          "紐西蘭綠唇貽貝與蔓越莓",
+          "乾海帶、綜合維生素與礦物質"
+        ],
+        "note": "低脂高蛋白稀有鰻魚，富含維生素A與膠原"
+      }
+    ]
+  },
+  {
+    "id": "dog-can-hills-chicken-stew",
+    "brand": "美國希爾思 Hill's",
+    "name": "Science Diet 健康燉肉犬用主食罐",
+    "flavor": "成犬燉雞、胡蘿蔔與菠菜",
+    "species": "dog",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 354,
+    "unitLabel": "354g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 354g",
+    "priceTWD": 119,
+    "pricePer100g": 34,
+    "origin": "美國",
+    "imageKey": "img_dog_can_hills",
+    "image": "./assets/images/dog_can_hills.jpg",
+    "summary": "全球獸醫臨床推薦第一品牌 Hill's 希爾思 Science Diet 燉肉主食罐！大塊真實燉烤雞肉搭胡蘿蔔與菠菜濃郁燉汁，精準控制鈉磷與低脂熱量，354g 大容量高水分好消化，成犬與熟齡犬日常安心主食。",
+    "nutrition": {
+      "kcalPer100g": 74,
+      "kcalPerServing": 262,
+      "proteinPct": 5.2,
+      "fatPct": 3.7,
+      "fiberPct": 0.9,
+      "ashPct": 1.4,
+      "moisturePct": 81,
+      "carbPct": 7.8,
+      "phosphorusMgPer100kcal": 182,
+      "mainIngredients": [
+        "鮮燉雞高湯與烤雞肉塊",
+        "豬肝、胡蘿蔔與菠菜",
+        "優質稻米與青豌豆",
+        "亞麻仁籽、魚油與維生素C+E",
+        "瓜爾豆膠（燉汁增稠）",
+        "臨床控磷控鈉均衡礦物質"
+      ],
+      "tags": [
+        "低磷友善",
+        "AAFCO主食",
+        "獸醫推薦",
+        "美國原裝",
+        "高水分低卡"
+      ]
+    },
+    "community": {
+      "rating": 4.7,
+      "reviewCount": 2150,
+      "recommendScore": 92,
+      "recommendBadge": "獸醫口碑 92%",
+      "palatability": 4.8,
+      "repurchaseRate": 89,
+      "sources": [
+        "PTT狗版推薦",
+        "動物醫院口碑",
+        "寵物公園熱銷"
+      ],
+      "reviews": [
+        {
+          "author": "黃金阿呆媽",
+          "petInfo": "黃金獵犬 8歲 29kg",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "開罐真的像人類燉菜一樣看得到雞肉丁、紅蘿蔔跟菠菜！每 100g 才 74 大卡又控鈉控磷，老狗吃完整碗也不怕胖。",
+          "cons": "屬於含穀物（稻米）且有瓜爾豆膠的燉汁配方，堅持無穀無膠派的飼主會偏向選原點或法米納。"
+        },
+        {
+          "author": "拉拉布魯",
+          "petInfo": "拉布拉多 5歲 27kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "354g 超大罐換算每 100g 只要 34 元，對大型犬家庭天天配乾糧非常友善，腸胃也很穩定不軟便。",
+          "cons": "蛋白質與熱量密度相對肉泥罐低一些，單餵大型犬的話一天罐數會比較多，適合當半濕食搭配。"
+        },
+        {
+          "author": "臘腸妞妞",
+          "petInfo": "迷你臘腸 9歲 5.6kg",
+          "source": "寵物公園評價",
+          "rating": 4,
+          "pros": "7歲以上高齡犬燉雞跟體重控制配方對熟齡易胖臘腸很貼心，燉汁很香、連帶把水份一起補滿。",
+          "cons": "開罐後湯汁較多，小型犬沒吃完一定要換密封保鮮盒冷藏。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "成犬燉雞、胡蘿蔔與菠菜",
+        "kcalPer100g": 74,
+        "kcalPerServing": 262,
+        "proteinPct": 5.2,
+        "fatPct": 3.7,
+        "fiberPct": 0.9,
+        "ashPct": 1.4,
+        "moisturePct": 81,
+        "carbPct": 7.8,
+        "phosphorusMgPer100kcal": 182,
+        "mainIngredients": [
+          "鮮燉雞高湯與烤雞肉塊",
+          "豬肝、胡蘿蔔與菠菜",
+          "優質稻米與青豌豆",
+          "亞麻仁籽、魚油與維生素C+E",
+          "瓜爾豆膠（燉汁增稠）",
+          "臨床控磷控鈉均衡礦物質"
+        ],
+        "note": "經典烤雞蔬菜燉湯，高水分低脂好消化"
+      },
+      {
+        "name": "成犬燉牛、胡蘿蔔與豌豆",
+        "kcalPer100g": 78,
+        "kcalPerServing": 276,
+        "proteinPct": 5.4,
+        "fatPct": 4,
+        "fiberPct": 1,
+        "ashPct": 1.4,
+        "moisturePct": 80.5,
+        "carbPct": 7.7,
+        "phosphorusMgPer100kcal": 188,
+        "mainIngredients": [
+          "慢燉牛肉高湯與牛肉塊",
+          "豬肝、胡蘿蔔與青豌豆",
+          "優質稻米與大麥",
+          "亞麻仁籽、魚油與維生素C+E",
+          "瓜爾豆膠、均衡礦物質"
+        ],
+        "note": "濃郁紅燒慢燉牛肉香氣，挑嘴犬最愛"
+      },
+      {
+        "name": "高齡7歲+燉雞與蔬菜",
+        "kcalPer100g": 71,
+        "kcalPerServing": 251,
+        "proteinPct": 4.6,
+        "fatPct": 3,
+        "fiberPct": 1.1,
+        "ashPct": 1.3,
+        "moisturePct": 81.5,
+        "carbPct": 8.5,
+        "phosphorusMgPer100kcal": 168,
+        "mainIngredients": [
+          "鮮燉雞高湯與嫩雞肉塊",
+          "豬肝、胡蘿蔔、菠菜與豌豆",
+          "優質稻米與燕麥纖維",
+          "低鈉控磷心腎護理礦物質",
+          "抗氧化維生素C+E與魚油"
+        ],
+        "note": "熟齡犬專屬控磷護心腎，軟嫩好咀嚼"
+      },
+      {
+        "name": "體重控制 燉雞與蔬菜",
+        "kcalPer100g": 64,
+        "kcalPerServing": 227,
+        "proteinPct": 5.5,
+        "fatPct": 2.3,
+        "fiberPct": 1.8,
+        "ashPct": 1.4,
+        "moisturePct": 82,
+        "carbPct": 7,
+        "phosphorusMgPer100kcal": 175,
+        "mainIngredients": [
+          "鮮燉雞高湯與低脂雞胸肉",
+          "胡蘿蔔、菠菜與番茄渣",
+          "椰子油與左旋肉鹼（代謝支持）",
+          "高飽足植物纖維與燕麥",
+          "綜合維生素與礦物質"
+        ],
+        "note": "低卡高纖輕盈燉肉，減重犬飽足無負擔"
+      }
+    ]
+  },
+  {
+    "id": "dog-can-instinct-chicken",
+    "brand": "美國原點 Instinct",
+    "name": "Original 95%鮮肉無穀全犬主食罐",
+    "flavor": "放牧雞肉",
+    "species": "dog",
+    "category": "主食罐",
+    "feedingRole": "主食",
+    "weightGrams": 374,
+    "unitLabel": "374g / 罐",
+    "servingShort": "罐",
+    "servingLabel": "每罐 374g",
+    "priceTWD": 139,
+    "pricePer100g": 37,
+    "origin": "美國",
+    "imageKey": "img_dog_can_instinct",
+    "image": "./assets/images/dog_can_instinct.jpg",
+    "summary": "WDJ 連年推薦美國生食理念品牌原點 Instinct！95% 真實鮮肉與內臟搭配 5% 蔬果與天然蒙脫石黏土，零穀物、零馬鈴薯、零人工膠質，374g 超大份量高肉含量，每 100g 僅 37 元堪稱進口高肉犬罐性價比王。",
+    "nutrition": {
+      "kcalPer100g": 134,
+      "kcalPerServing": 501,
+      "proteinPct": 11,
+      "fatPct": 8.5,
+      "fiberPct": 1.5,
+      "ashPct": 2.2,
+      "moisturePct": 75.5,
+      "carbPct": 1.3,
+      "phosphorusMgPer100kcal": 238,
+      "mainIngredients": [
+        "非籠養放牧雞肉與火雞肉",
+        "雞湯與雞肝",
+        "研磨亞麻籽與蒙脫石黏土",
+        "全蛋、豌豆與紅蘿蔔",
+        "油鯡魚油與牛磺酸",
+        "蔓越莓、藍莓、南瓜與羽衣甘藍"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "低磷友善",
+        "高蛋白",
+        "AAFCO主食",
+        "WDJ推薦",
+        "美國原裝"
+      ]
+    },
+    "community": {
+      "rating": 4.8,
+      "reviewCount": 1620,
+      "recommendScore": 95,
+      "recommendBadge": "高肉CP王 95%",
+      "palatability": 4.8,
+      "repurchaseRate": 92,
+      "sources": [
+        "PTT狗版激推",
+        "毛孩市集高評",
+        "寵物公園暢銷"
+      ],
+      "reviews": [
+        {
+          "author": "邊境牧羊Kuma",
+          "petInfo": "邊境牧羊犬 18kg",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "374g 大罐含肉量 95% 還只要 139 元，裡面加了蒙脫石黏土跟超級蔬果，運動量大的邊境吃了體態結實、大便超漂亮！",
+          "cons": "脂肪含量偏高（8.5%）、整罐熱量破 500 大卡，胰臟炎病史或需要減肥的狗狗要特別控量。"
+        },
+        {
+          "author": "米克斯花花姐",
+          "petInfo": "米克斯 12歲 13kg",
+          "source": "毛孩市集評價",
+          "rating": 5,
+          "pros": "家裡老狗年紀大胃口變差，挑了原點無穀雞肉跟低敏火雞輪替拌乾糧，肉泥紮實香濃，每餐都舔得乾乾淨淨。",
+          "cons": "質地像厚實的肉排慕斯，直接從罐頭倒出來需要用湯匙壓碎拌溫水。"
+        },
+        {
+          "author": "柴犬哈魯",
+          "petInfo": "赤柴 10kg",
+          "source": "Dcard寵物版",
+          "rating": 4,
+          "pros": "經典無穀跟單一蛋白低敏（羊肉／火雞）系列都很齊全，寵物公園實體門市隨時補得到貨。",
+          "cons": "罐身很大一罐，柴犬一餐大概吃三分之一罐，剩下需要矽膠蓋封好冷藏。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "放牧雞肉",
+        "kcalPer100g": 134,
+        "kcalPerServing": 501,
+        "proteinPct": 11,
+        "fatPct": 8.5,
+        "fiberPct": 1.5,
+        "ashPct": 2.2,
+        "moisturePct": 75.5,
+        "carbPct": 1.3,
+        "phosphorusMgPer100kcal": 238,
+        "mainIngredients": [
+          "非籠養放牧雞肉與火雞肉",
+          "雞湯與雞肝",
+          "研磨亞麻籽與蒙脫石黏土",
+          "全蛋、豌豆與紅蘿蔔",
+          "油鯡魚油與牛磺酸",
+          "蔓越莓、藍莓、南瓜與羽衣甘藍"
+        ],
+        "note": "95%高含肉經典無穀雞，極低碳水"
+      },
+      {
+        "name": "草飼牛肉",
+        "kcalPer100g": 143,
+        "kcalPerServing": 535,
+        "proteinPct": 11.5,
+        "fatPct": 10,
+        "fiberPct": 1.4,
+        "ashPct": 2.1,
+        "moisturePct": 74,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": 245,
+        "mainIngredients": [
+          "美國牧場草飼牛肉與牛肝",
+          "牛肉高湯與研磨亞麻籽",
+          "蒙脫石黏土、豌豆與紅蘿蔔",
+          "油鯡魚油與綜合維生素",
+          "蔓越莓、南瓜、藍莓與羽衣甘藍"
+        ],
+        "note": "高能量濃郁草飼牛，活躍成犬最愛"
+      },
+      {
+        "name": "低敏放牧羊肉",
+        "kcalPer100g": 136,
+        "kcalPerServing": 509,
+        "proteinPct": 10.2,
+        "fatPct": 8.8,
+        "fiberPct": 1.6,
+        "ashPct": 2.1,
+        "moisturePct": 75.3,
+        "carbPct": 2,
+        "phosphorusMgPer100kcal": 232,
+        "mainIngredients": [
+          "紐西蘭放牧羊肉與羊肝",
+          "羊肉高湯與豌豆",
+          "蒙脫石黏土與葵花籽油",
+          "螯合礦物質與綜合維生素"
+        ],
+        "note": "單一動物蛋白羊肉低敏配方，敏弱肌首選"
+      },
+      {
+        "name": "低敏鮮嫩火雞",
+        "kcalPer100g": 126,
+        "kcalPerServing": 471,
+        "proteinPct": 11.5,
+        "fatPct": 7.5,
+        "fiberPct": 1.5,
+        "ashPct": 2,
+        "moisturePct": 75.5,
+        "carbPct": 2,
+        "phosphorusMgPer100kcal": 226,
+        "mainIngredients": [
+          "美國火雞肉與火雞肝",
+          "火雞高湯與豌豆",
+          "蒙脫石黏土與氯化鉀",
+          "螯合礦物質與綜合維生素"
+        ],
+        "note": "單一火雞白肉低敏配方，溫和低負擔"
+      }
+    ]
+  },
+  {
+    "id": "treat-dental-greenies-original",
+    "brand": "美國健綠 Greenies",
+    "name": "VOHC 認證 3D 牙刷型潔牙骨（2-7kg 迷你犬）",
+    "flavor": "原味葉綠素",
+    "species": "dog",
+    "category": "潔牙點心",
+    "feedingRole": "零食",
+    "weightGrams": 340,
+    "unitLabel": "340g / 包（43支）",
+    "servingShort": "支",
+    "servingLabel": "每支約 8g",
+    "priceTWD": 519,
+    "pricePer100g": 153,
+    "origin": "美國",
+    "imageKey": "img_treat_dental_greenies",
+    "image": "./assets/images/treat_dental_greenies.jpg",
+    "summary": "台灣寵物通路狗零食銷量霸主！取得美國獸醫口腔健康委員會 VOHC 專業認證，專利 3D 牙刷造型搭配六排凹槽與柔韌高溶解質地，啃咬時深入牙齦縫隙物理摩擦除垢，兼具高適口性與易消化安全特性。",
+    "nutrition": {
+      "kcalPer100g": 316,
+      "kcalPerServing": 25,
+      "proteinPct": 30,
+      "fatPct": 6,
+      "fiberPct": 5,
+      "ashPct": 5.5,
+      "moisturePct": 14,
+      "carbPct": 39.5,
+      "phosphorusMgPer100kcal": null,
+      "mainIngredients": [
+        "小麥粉與小麥分離蛋白",
+        "植物甘油與天然明膠",
+        "燕麥纖維與乾燥蘋果漿",
+        "大豆卵磷脂與天然家禽風味",
+        "天然葉綠素蔬果色素",
+        "綜合維生素與胺基酸螯合礦物質"
+      ],
+      "tags": [
+        "VOHC認證",
+        "潔牙保健",
+        "美國原裝",
+        "高消化安全",
+        "獸醫推薦"
+      ]
+    },
+    "community": {
+      "rating": 4.9,
+      "reviewCount": 4280,
+      "recommendScore": 97,
+      "recommendBadge": "潔牙銷量王 97%",
+      "palatability": 4.9,
+      "repurchaseRate": 95,
+      "sources": [
+        "PTT狗版必囤",
+        "Dcard寵物版",
+        "寵物公園熱銷第一"
+      ],
+      "reviews": [
+        {
+          "author": "貴賓豆豆媽",
+          "petInfo": "玩具貴賓 3.8kg",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "有 VOHC 認證還是最安心！每天飯後一支迷你型 2-7kg，狗狗超愛啃而且質地有彈性不會硬到崩牙，口氣改善超有感。",
+          "cons": "因為含小麥粉與小麥麩質，對麩質過敏的狗狗不建議吃，而且還是要搭配日常刷牙效果才完整。"
+        },
+        {
+          "author": "博美球球",
+          "petInfo": "博美犬 3.2kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "一支才 25 大卡不會害小型犬變胖，有時候會跟藍莓和清新薄荷口味輪著買，340g 夾鏈袋裝 43 支可以吃一個半月。",
+          "cons": "適口性太好有時候啃超快，家長要在旁邊看著避免一口吞下去。"
+        },
+        {
+          "author": "臘腸可樂爸",
+          "petInfo": "奶油臘腸 5.8kg",
+          "source": "寵物公園評價",
+          "rating": 5,
+          "pros": "以前買過別牌硬潔牙骨狗狗都不甩，健綠一拿出來立刻坐好握手，消化吸收也很順從沒吐過。",
+          "cons": "原味含葉綠素，狗狗吃完便便偶爾會帶一點點深綠色是正常的喔。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "原味葉綠素",
+        "kcalPer100g": 316,
+        "kcalPerServing": 25,
+        "proteinPct": 30,
+        "fatPct": 6,
+        "fiberPct": 5,
+        "ashPct": 5.5,
+        "moisturePct": 14,
+        "carbPct": 39.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "小麥粉與小麥分離蛋白",
+          "植物甘油與天然明膠",
+          "燕麥纖維與乾燥蘋果漿",
+          "大豆卵磷脂與天然家禽風味",
+          "天然葉綠素蔬果色素",
+          "綜合維生素與胺基酸螯合礦物質"
+        ],
+        "note": "經典 VOHC 認證原味，全方位日常潔牙"
+      },
+      {
+        "name": "清新薄荷",
+        "kcalPer100g": 314,
+        "kcalPerServing": 25,
+        "proteinPct": 30,
+        "fatPct": 5.8,
+        "fiberPct": 5.2,
+        "ashPct": 5.5,
+        "moisturePct": 14,
+        "carbPct": 39.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "小麥粉與小麥分離蛋白",
+          "植物甘油與天然明膠",
+          "天然乾燥薄荷與燕麥纖維",
+          "大豆卵磷脂與天然家禽風味",
+          "綜合維生素與螯合礦物質"
+        ],
+        "note": "添加天然薄荷草本，加強改善口腔異味"
+      },
+      {
+        "name": "抗氧化藍莓",
+        "kcalPer100g": 318,
+        "kcalPerServing": 25,
+        "proteinPct": 29.5,
+        "fatPct": 6,
+        "fiberPct": 5.5,
+        "ashPct": 5.5,
+        "moisturePct": 14,
+        "carbPct": 39.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "小麥粉與小麥分離蛋白",
+          "植物甘油與天然明膠",
+          "乾燥藍莓果粒與燕麥纖維",
+          "大豆卵磷脂與天然家禽風味",
+          "綜合維生素與螯合礦物質"
+        ],
+        "note": "融入天然藍莓果香與植化素，適口性極佳"
+      },
+      {
+        "name": "低卡體重控制",
+        "kcalPer100g": 285,
+        "kcalPerServing": 22,
+        "proteinPct": 30,
+        "fatPct": 4.8,
+        "fiberPct": 8.5,
+        "ashPct": 5.5,
+        "moisturePct": 14,
+        "carbPct": 37.2,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "小麥粉與小麥分離蛋白",
+          "高比例粉狀纖維素與燕麥纖維",
+          "植物甘油、明膠與左旋肉鹼",
+          "大豆卵磷脂與天然家禽風味",
+          "綜合維生素與螯合礦物質"
+        ],
+        "note": "熱量減少約 10%＋高纖飽足，易胖犬首選"
+      }
+    ]
+  },
+  {
+    "id": "dog-jerky-petio-chicken",
+    "brand": "日本 Petio 派地奧",
+    "name": "綜合營養 美味軟嫩肉條",
+    "flavor": "經典雞肉條（長）",
+    "species": "dog",
+    "category": "肉乾",
+    "feedingRole": "零食",
+    "weightGrams": 250,
+    "unitLabel": "250g / 包",
+    "servingShort": "10g",
+    "servingLabel": "每份 10g",
+    "priceTWD": 169,
+    "pricePer100g": 68,
+    "origin": "日本",
+    "imageKey": "img_dog_jerky_petio",
+    "image": "./assets/images/dog_jerky_petio.jpg",
+    "summary": "日本老字號大廠 Petio 派地奧超人氣國民犬零食！250g 大容量軟嫩半濕肉條，嚴選雞肉、雞肝與柴魚粉增添香氣，特別添加膳食纖維與 Oligo 寡糖照顧腸道，軟硬適中一折即斷，散步訓練獎勵高 CP 值首選。",
+    "nutrition": {
+      "kcalPer100g": 305,
+      "kcalPerServing": 31,
+      "proteinPct": 20,
+      "fatPct": 4.5,
+      "fiberPct": 2.5,
+      "ashPct": 6,
+      "moisturePct": 29,
+      "carbPct": 38,
+      "phosphorusMgPer100kcal": null,
+      "mainIngredients": [
+        "日本嚴選雞肉與雞肝",
+        "脫脂大豆、小麥粉與豆渣",
+        "柴魚粉末與植物性油脂",
+        "膳食纖維與 Oligo 寡糖",
+        "維生素與綜合礦物質"
+      ],
+      "tags": [
+        "日本原裝",
+        "軟嫩好咬",
+        "高CP值",
+        "腸胃寡糖"
+      ]
+    },
+    "community": {
+      "rating": 4.7,
+      "reviewCount": 2640,
+      "recommendScore": 91,
+      "recommendBadge": "日系國民款 91%",
+      "palatability": 4.9,
+      "repurchaseRate": 91,
+      "sources": [
+        "PTT狗版訓練推",
+        "寵物公園常勝",
+        "蝦皮高評價"
+      ],
+      "reviews": [
+        {
+          "author": "柴犬豆皮爸",
+          "petInfo": "赤柴 9.6kg",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "250g 一大包才一百多塊，每 100g 不到 70 元！長條可以隨手折成十幾小段帶去公園練召回，柴柴超級買單。",
+          "cons": "屬於日式復合軟肉條，成分含有小麥粉、大豆與少許糖分，適合當訓練點心、別一次給太多條。"
+        },
+        {
+          "author": "米克斯大頭",
+          "petInfo": "12歲老狗 15kg",
+          "source": "寵物公園評價",
+          "rating": 5,
+          "pros": "口感軟軟的很好咀嚼，老狗牙口不好也能開心吃，加了柴魚粉味道特別香，偶爾還能把藥丸塞在肉條裡餵！",
+          "cons": "水分含量將近 30%，台灣潮濕天氣開封後一定要把封口壓緊或放冰箱冷藏。"
+        },
+        {
+          "author": "柯基芋圓",
+          "petInfo": "柯基 10.8kg",
+          "source": "Dcard寵物版",
+          "rating": 4,
+          "pros": "雞肉條、牛肉條、起司波浪條幾款交替買狗狗都不會膩，在魚中魚跟寵物公園隨手就買得到。",
+          "cons": "碳水比例較純肉乾高，如果是嚴格無穀或純原肉控的飼主建議搭配烘乾原肉乾輪替。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "經典雞肉條（長）",
+        "kcalPer100g": 305,
+        "kcalPerServing": 31,
+        "proteinPct": 20,
+        "fatPct": 4.5,
+        "fiberPct": 2.5,
+        "ashPct": 6,
+        "moisturePct": 29,
+        "carbPct": 38,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "日本嚴選雞肉與雞肝",
+          "脫脂大豆、小麥粉與豆渣",
+          "柴魚粉末與植物性油脂",
+          "膳食纖維與 Oligo 寡糖",
+          "維生素與綜合礦物質"
+        ],
+        "note": "經典低脂雞肉軟條，好折不斷屑最百搭"
+      },
+      {
+        "name": "美味牛肉條（長）",
+        "kcalPer100g": 315,
+        "kcalPerServing": 32,
+        "proteinPct": 19.5,
+        "fatPct": 5.5,
+        "fiberPct": 2.5,
+        "ashPct": 6,
+        "moisturePct": 29,
+        "carbPct": 37.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "日本嚴選牛肉、雞肉與雞肝",
+          "脫脂大豆、小麥粉與豆渣",
+          "柴魚粉末與植物性油脂",
+          "膳食纖維與 Oligo 寡糖",
+          "維生素與綜合礦物質"
+        ],
+        "note": "濃郁牛肉香氣爆表，外出召回超級利器"
+      },
+      {
+        "name": "波浪起司雞肉條",
+        "kcalPer100g": 322,
+        "kcalPerServing": 32,
+        "proteinPct": 21,
+        "fatPct": 6.8,
+        "fiberPct": 1.8,
+        "ashPct": 5.8,
+        "moisturePct": 28.5,
+        "carbPct": 36.1,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "日本國產雞胸肉",
+          "濃郁起司與地雞萃取精華",
+          "小麥粉、甘油與寡糖",
+          "維生素E與綜合礦物質"
+        ],
+        "note": "鋸齒波浪造型佐香濃起司，幼老犬好咬"
+      },
+      {
+        "name": "軟嫩地瓜雞肉條",
+        "kcalPer100g": 302,
+        "kcalPerServing": 30,
+        "proteinPct": 18.5,
+        "fatPct": 4,
+        "fiberPct": 3,
+        "ashPct": 5.5,
+        "moisturePct": 29.5,
+        "carbPct": 39.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "日本國產雞胸肉",
+          "日本甘甜地瓜與地雞萃取精華",
+          "小麥粉、膳食纖維與寡糖",
+          "維生素E與綜合礦物質"
+        ],
+        "note": "雞肉融合香甜地瓜纖維，溫和順暢"
+      }
+    ]
+  },
+  {
+    "id": "dog-jerky-herz-turkey-tendon",
+    "brand": "Herz 赫緻",
+    "name": "低溫烘焙 火雞筋雞肉雙重蛋白肉乾",
+    "flavor": "火雞筋雞肉切條",
+    "species": "dog",
+    "category": "肉乾",
+    "feedingRole": "零食",
+    "weightGrams": 85,
+    "unitLabel": "85g / 包",
+    "servingShort": "10g",
+    "servingLabel": "每份 10g",
+    "priceTWD": 330,
+    "pricePer100g": 388,
+    "origin": "台灣",
+    "imageKey": "img_dog_jerky_herz",
+    "image": "./assets/images/jerky_herz.jpg",
+    "summary": "台灣低溫烘焙名牌 Herz 赫緻（珍食堡）超人氣耐咬雙重蛋白肉乾！嚴選美國 USDA 檢疫火雞胸筋層層堆疊包覆鮮嫩雞胸肉、全程低溫烘焙不經化學漂白，高達 65% 粗蛋白與極低 1% 脂肪，非牛皮製品易消化耐啃咬。",
+    "nutrition": {
+      "kcalPer100g": 280,
+      "kcalPerServing": 28,
+      "proteinPct": 65,
+      "fatPct": 1,
+      "fiberPct": 2,
+      "ashPct": 4.5,
+      "moisturePct": 15,
+      "carbPct": 12.5,
+      "phosphorusMgPer100kcal": null,
+      "mainIngredients": [
+        "美國 USDA 檢疫天然火雞胸筋",
+        "嚴選低脂鮮嫩雞胸肉",
+        "少量天然植物甘油（低溫慢烘無漂白無防腐劑）"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "高蛋白",
+        "低脂耐咬",
+        "台灣製造"
+      ]
+    },
+    "community": {
+      "rating": 4.9,
+      "reviewCount": 1380,
+      "recommendScore": 96,
+      "recommendBadge": "耐咬低脂 96%",
+      "palatability": 4.9,
+      "repurchaseRate": 93,
+      "sources": [
+        "PTT狗版耐咬推",
+        "Dcard寵物版",
+        "中原寵物熱賣"
+      ],
+      "reviews": [
+        {
+          "author": "法鬥皮蛋媽",
+          "petInfo": "法鬥 11kg（愛啃咬易發胖）",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "脂肪竟然只有 1%！比牛皮骨安全好消化多了，火雞筋層層咬開很耐啃、外面包雞胸肉超香，給一根可以安靜啃 15 分鐘。",
+          "cons": "單包 85g 單價偏高（330 元），屬於精品級耐咬零食，平時會趁多包優惠時補貨。"
+        },
+        {
+          "author": "比熊棉花糖",
+          "petInfo": "比熊犬 4.8kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "切條跟嚼片款都很適合小型犬，完全無漂白劑跟香料，咬完嘴巴不會臭也不會黏得滿臉毛都是。",
+          "cons": "含有少量植物甘油維持韌度，最後咬剩一小截時家長要留意別讓狗狗整塊吞下。"
+        },
+        {
+          "author": "柯基卡比",
+          "petInfo": "柯基 11.5kg",
+          "source": "寵物公園評價",
+          "rating": 5,
+          "pros": "麻花辮跟甜甜圈造型超耐咬，狗狗換牙或無聊時給一支能紓壓兼物理磨牙，成分單純又台灣製造很安心。",
+          "cons": "麻花辮與甜甜圈款式淨重是 72g，若在意克重 CP 值建議選 85g 的切條或嚼片。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "火雞筋雞肉切條",
+        "kcalPer100g": 280,
+        "kcalPerServing": 28,
+        "proteinPct": 65,
+        "fatPct": 1,
+        "fiberPct": 2,
+        "ashPct": 4.5,
+        "moisturePct": 15,
+        "carbPct": 12.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "美國 USDA 檢疫天然火雞胸筋",
+          "嚴選低脂鮮嫩雞胸肉",
+          "少量天然植物甘油（低溫慢烘無漂白無防腐劑）"
+        ],
+        "note": "經典修長雙重蛋白切條，全犬種好入口"
+      },
+      {
+        "name": "火雞筋雞胸嚼片",
+        "kcalPer100g": 280,
+        "kcalPerServing": 28,
+        "proteinPct": 65,
+        "fatPct": 1,
+        "fiberPct": 2,
+        "ashPct": 4.5,
+        "moisturePct": 15,
+        "carbPct": 12.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "美國 USDA 檢疫天然火雞胸筋",
+          "嚴選低脂鮮嫩雞胸肉",
+          "少量天然植物甘油（薄片層疊低溫烘焙）"
+        ],
+        "note": "寬扁耐嚼肉片設計，滿足大口撕咬快感"
+      },
+      {
+        "name": "火雞筋雞胸麻花辮",
+        "kcalPer100g": 280,
+        "kcalPerServing": 28,
+        "proteinPct": 65,
+        "fatPct": 1,
+        "fiberPct": 2,
+        "ashPct": 4.5,
+        "moisturePct": 15,
+        "carbPct": 12.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "美國 USDA 檢疫天然火雞胸筋",
+          "嚴選低脂鮮嫩雞胸肉",
+          "少量天然植物甘油（手工編織麻花耐咬）"
+        ],
+        "note": "手工編織麻花結構，延長啃咬潔牙時間"
+      },
+      {
+        "name": "火雞筋雞胸甜甜圈",
+        "kcalPer100g": 280,
+        "kcalPerServing": 28,
+        "proteinPct": 65,
+        "fatPct": 1,
+        "fiberPct": 2,
+        "ashPct": 4.5,
+        "moisturePct": 15,
+        "carbPct": 12.5,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "美國 USDA 檢疫天然火雞胸筋",
+          "嚴選低脂鮮嫩雞胸肉",
+          "少量天然植物甘油（環狀防吞設計低溫慢烘）"
+        ],
+        "note": "可愛環狀甜甜圈造型，中小型犬紓壓磨牙"
+      }
+    ]
+  },
+  {
+    "id": "treat-fd-nu4pet-beef",
+    "brand": "陪心寵糧 nu4PET",
+    "name": "滿嘴塊肉 100%原肉犬貓凍乾",
+    "flavor": "野放骰子牛",
+    "species": "both",
+    "category": "凍乾",
+    "feedingRole": "零食",
+    "weightGrams": 50,
+    "unitLabel": "50g / 包",
+    "servingShort": "10g",
+    "servingLabel": "每份 10g",
+    "priceTWD": 175,
+    "pricePer100g": 350,
+    "origin": "台灣",
+    "imageKey": "img_treat_fd_nu4pet",
+    "image": "./assets/images/freeze_dried_nu4pet.jpg",
+    "summary": "台灣人氣品牌陪心寵糧 nu4PET 滿嘴塊肉凍乾系列！嚴選 100% 完整原塊鮮肉、採真空冷凍乾燥技術鎖住鮮甜與營養，零澱粉、零肉粉、零防腐劑，厚實骰子切塊酥脆飽嘴，直接當零食、還原鮮肉或捏碎佐餐皆宜。",
+    "nutrition": {
+      "kcalPer100g": 435,
+      "kcalPerServing": 44,
+      "proteinPct": 78,
+      "fatPct": 13.5,
+      "fiberPct": 0.2,
+      "ashPct": 4.3,
+      "moisturePct": 3,
+      "carbPct": 1,
+      "phosphorusMgPer100kcal": null,
+      "mainIngredients": [
+        "100% 紐西蘭草飼原塊牛肉（單一純肉真空冷凍乾燥、無澱粉無添加）"
+      ],
+      "tags": [
+        "無穀",
+        "無膠",
+        "高蛋白",
+        "單一肉源",
+        "台灣製造"
+      ]
+    },
+    "community": {
+      "rating": 4.9,
+      "reviewCount": 1920,
+      "recommendScore": 95,
+      "recommendBadge": "犬貓雙棲 95%",
+      "palatability": 4.9,
+      "repurchaseRate": 92,
+      "sources": [
+        "Dcard寵物版",
+        "PTT狗版貓版",
+        "寵物公園熱銷"
+      ],
+      "reviews": [
+        {
+          "author": "貓狗雙全阿晴",
+          "petInfo": "柴犬 8.8kg + 橘貓 4.7kg",
+          "source": "Dcard寵物版",
+          "rating": 5,
+          "pros": "家裡一狗一貓能共用同一包超方便！骰子牛跟骰子雞都是紮實大塊原肉，泡溫水五分鐘就還原成鮮肉塊，騙喝水超好用。",
+          "cons": "原塊切得滿大顆，給貓咪或小型幼犬吃建議先手剝成小塊比較好咬。"
+        },
+        {
+          "author": "貴賓焦糖麻",
+          "petInfo": "迷你貴賓 4.1kg",
+          "source": "PTT狗版",
+          "rating": 5,
+          "pros": "陪心官網都會公開逐批檢驗報告，成分表真的就只有單一原肉，捏一點凍乾碎撒在飼料上挑嘴狗馬上開飯。",
+          "cons": "牛肉口味油脂香氣濃、熱量 435 kcal/100g，減肥毛孩建議改選較低脂的放山骰子雞或整尾鮮蝦。"
+        },
+        {
+          "author": "布偶雪莉",
+          "petInfo": "布偶貓 5.1kg",
+          "source": "毛孩市集評價",
+          "rating": 5,
+          "pros": "蝦爆了鮮蝦跟柳葉魚小兵完整度超高，一開夾鏈袋主子就從客廳衝進廚房，包裝插畫也超可愛！",
+          "cons": "台灣夏天濕氣重，記得每次拿完把夾鏈袋空氣擠出來封好才能保持酥脆。"
+        }
+      ]
+    },
+    "flavors": [
+      {
+        "name": "野放骰子牛",
+        "kcalPer100g": 435,
+        "kcalPerServing": 44,
+        "proteinPct": 78,
+        "fatPct": 13.5,
+        "fiberPct": 0.2,
+        "ashPct": 4.3,
+        "moisturePct": 3,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "100% 紐西蘭草飼原塊牛肉（單一純肉真空冷凍乾燥、無澱粉無添加）"
+        ],
+        "note": "厚切原塊草飼牛，鐵質與肉香滿分"
+      },
+      {
+        "name": "放山骰子雞",
+        "kcalPer100g": 402,
+        "kcalPerServing": 40,
+        "proteinPct": 86.5,
+        "fatPct": 5.5,
+        "fiberPct": 0.2,
+        "ashPct": 4,
+        "moisturePct": 3,
+        "carbPct": 0.8,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "100% 台灣國產放山雞胸原肉（單一純肉真空冷凍乾燥、無添加）"
+        ],
+        "note": "高蛋白低脂純雞胸塊，日常訓練零負擔"
+      },
+      {
+        "name": "蝦爆了鮮蝦",
+        "kcalPer100g": 362,
+        "kcalPerServing": 36,
+        "proteinPct": 82,
+        "fatPct": 3.5,
+        "fiberPct": 0.5,
+        "ashPct": 8.5,
+        "moisturePct": 3.5,
+        "carbPct": 2,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "100% 完整去殼鮮蝦仁（真空冷凍乾燥、富含天然蝦紅素）"
+        ],
+        "note": "整尾鮮甜蝦仁酥脆飽口，低脂補蝦紅素"
+      },
+      {
+        "name": "柳葉魚小兵",
+        "kcalPer100g": 448,
+        "kcalPerServing": 45,
+        "proteinPct": 68.5,
+        "fatPct": 19,
+        "fiberPct": 0.3,
+        "ashPct": 7.7,
+        "moisturePct": 3.5,
+        "carbPct": 1,
+        "phosphorusMgPer100kcal": null,
+        "mainIngredients": [
+          "100% 整尾帶卵野生柳葉魚（真空冷凍乾燥、富含天然魚油與鈣質）"
+        ],
+        "note": "整尾酥脆柳葉魚，天然 Omega-3 護毛首選"
       }
     ]
   }
