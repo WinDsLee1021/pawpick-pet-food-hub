@@ -1,18 +1,18 @@
-const CACHE_NAME = 'pawpick-pwa-v2';
+const CACHE_NAME = 'pawpick-pwa-v3';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.webmanifest?v=3',
   './styles/tokens.css',
   './styles/main.css',
   './data/products.js',
   './js/app.js',
-  './assets/icons/favicon.png',
-  './assets/icons/apple-touch-icon.png',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/icons/icon-maskable-512.png',
+  './assets/icons/favicon.png?v=3',
+  './assets/icons/apple-touch-icon.png?v=3',
+  './assets/icons/icon-192.png?v=3',
+  './assets/icons/icon-512.png?v=3',
+  './assets/icons/icon-maskable-512.png?v=3',
   './assets/images/cat_can_pate.jpg',
   './assets/images/cat_can_tuna.jpg',
   './assets/images/cat_can_beef.jpg',
@@ -35,6 +35,14 @@ const PRECACHE_ASSETS = [
   './assets/images/dog_jerky_chicken.jpg',
   './assets/images/dog_jerky_duck.jpg',
   './assets/images/dog_jerky_doggyman.jpg',
+  './assets/images/cat_can_cherie.jpg',
+  './assets/images/cat_can_granatapet.jpg',
+  './assets/images/cat_can_munchee.jpg',
+  './assets/images/cat_supp_unicharm.jpg',
+  './assets/images/cat_puree_sheba.jpg',
+  './assets/images/dog_can_natural10.jpg',
+  './assets/images/freeze_dried_petcook.jpg',
+  './assets/images/jerky_xingfu.jpg',
 ];
 
 self.addEventListener('install', (event) => {
