@@ -1,20 +1,20 @@
-const CACHE_NAME = 'pawpick-pwa-v5';
+const CACHE_NAME = 'pawpick-pwa-v6';
 
 // Lightweight App Shell precache for instant 4G first install;
 // Product packaging images (./assets/images/*.jpg) are cached on demand via Stale-While-Revalidate.
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest?v=3',
+  './manifest.webmanifest?v=4',
   './styles/tokens.css',
   './styles/main.css',
   './data/products.js',
   './js/app.js',
-  './assets/icons/favicon.png?v=3',
-  './assets/icons/apple-touch-icon.png?v=3',
-  './assets/icons/icon-192.png?v=3',
-  './assets/icons/icon-512.png?v=3',
-  './assets/icons/icon-maskable-512.png?v=3',
+  './assets/icons/favicon.png?v=4',
+  './assets/icons/apple-touch-icon.png?v=4',
+  './assets/icons/icon-192.png?v=4',
+  './assets/icons/icon-512.png?v=4',
+  './assets/icons/icon-maskable-512.png?v=4',
 ];
 
 self.addEventListener('install', (event) => {
